@@ -1216,20 +1216,20 @@ input.tfIn[type=text]{width:260px}.tfNum{width:90px}
 .stgChip.add{border-style:dashed;color:var(--ink-soft)}.stgChip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .stgFind{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px}.stgFind .searchBox{margin:0;flex:1 1 280px}
 .stgList{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse} /* 기본 table min-width:1080px 해제 */
-.stgList th,.stgList td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:13px}
-.stgList th{font-size:12px;font-weight:600;color:var(--muted);background:var(--sunk)}
+.stgList th,.stgList td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:15px}
+.stgList th{font-size:13px;font-weight:600;color:var(--muted);background:var(--sunk)}
 .stgList tbody tr{cursor:pointer}.stgList tbody tr:hover td,.stgList tr.is-open td{background:var(--accent-soft)}
 .stgList .c-ck{width:40px}.stgList .c-id{width:150px}.stgList .c-g1{width:20%}.stgList .c-ts{width:110px}.stgList .c-res{width:96px}
 .stgList .c-id .stId{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stgClamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.stgList .c-sc small{display:block;margin-top:2px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stgList .c-sc small{display:block;margin-top:2px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stgList .c-ts{color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:600px){
   .stgList thead{display:none}.stgList,.stgList tbody{display:block}
   .stgList tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 8px;padding:12px;border-bottom:1px solid var(--line)}
   .stgList td{display:block;padding:0;border:0;width:auto!important}
   .stgList td.c-ck{grid-row:1/5}.stgList td.c-id{grid-column:2}.stgList td.c-res{grid-column:3;grid-row:1}
-  .stgList td.c-g1,.stgList td.c-sc,.stgList td.c-ts{grid-column:2/4}.stgList td.c-g1{font-size:12px;color:var(--muted)}
+  .stgList td.c-g1,.stgList td.c-sc,.stgList td.c-ts{grid-column:2/4}.stgList td.c-g1{font-size:13px;color:var(--muted)}
 }
 .stId{white-space:nowrap;font-weight:700;color:var(--accent-dark);font-variant-numeric:tabular-nums}
 /* STG 상세 패널(회귀 검증 패널과 같은 틀) */
@@ -1237,18 +1237,18 @@ input.tfIn[type=text]{width:260px}.tfNum{width:90px}
 #stgPanel .ppHead h2{margin:0;font-size:17px;font-weight:700;line-height:1.4}
 #stgPanel .ppTop .btn{height:32px;font-size:13px;padding:0 12px;flex:none}
 #stgPanel .ppL,#stgPanel .ppRScroll{padding:14px 16px;gap:14px}
-#stgPanel .ppSecT{font-size:13px;font-weight:700;color:var(--accent-dark);margin:0}
+#stgPanel .ppSecT{font-size:15px;font-weight:700;color:var(--accent-dark);margin:0}
 .stgF{display:flex;flex-direction:column;gap:4px;min-width:0}
-.stgFL{display:flex;align-items:center;gap:6px;min-height:24px;font-size:12px;font-weight:600;color:var(--muted)}.stgFL>.btn,.stgFL>.seg{margin-left:auto}
+.stgFL{display:flex;align-items:center;gap:6px;min-height:24px;font-size:13px;font-weight:600;color:var(--muted)}.stgFL>.btn,.stgFL>.seg{margin-left:auto}
 .stgFL .btn.sm{height:24px;padding:0 6px}.stgFL .btn svg{width:14px;height:14px}
-.stgRo{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);min-height:34px}
-.stgIn{width:100%;box-sizing:border-box;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);font:inherit;font-size:13px}
+.stgRo{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);min-height:34px}
+.stgIn{width:100%;box-sizing:border-box;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);font:inherit;font-size:15px}
 textarea.stgIn{height:auto;min-height:84px;padding:8px 10px;line-height:1.6;resize:vertical}
 .stgIn:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .stgGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.stgGrid .wide{grid-column:1/-1}
 .stgInfo{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.stgInfo h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0;font-size:13px}.stgInfo h3 .legend{margin-left:auto;font-size:12px;font-weight:400}
-.stgDev{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.stgDev summary{cursor:pointer;font-size:13px;font-weight:700}.stgDev[open] summary{margin-bottom:10px}
+.stgInfo h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0;font-size:15px}.stgInfo h3 .legend{margin-left:auto;font-size:12px;font-weight:400}
+.stgDev{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.stgDev summary{cursor:pointer;font-size:15px;font-weight:700}.stgDev[open] summary{margin-bottom:10px}
 .stgFoot{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}.stgFoot .spacer{flex:1}
 .stgMode button{height:24px;padding:0 8px;font-size:12px}
 @media (max-width:760px){.stgGrid{grid-template-columns:1fr}}

@@ -1201,6 +1201,26 @@ input.tfIn[type=text]{width:260px}.tfNum{width:90px}
 .cvSel{height:32px;width:auto;border-radius:999px;font-weight:700;font-size:12px;border-color:transparent}
 .cvSel.cv-NT{background:var(--sunk);color:var(--muted)}
 .cvMemo{height:28px;min-width:160px;width:100%}
+/* ---------- STG 회귀 검증 ---------- */
+.stgSvc{margin:0 0 12px;width:max-content;max-width:100%}
+.stgTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.4fr);gap:12px;margin:0 0 12px}
+@media (max-width:900px){.stgTop{grid-template-columns:1fr}}
+.stgBox{padding:12px 14px;min-width:0}.stgBox h3{margin:0 0 8px;font-size:14px}
+.stgKV{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;font-size:13px}.stgKV span{color:var(--ink-soft);white-space:nowrap}.stgKV b{font-variant-numeric:tabular-nums}.stgKV .sel{height:30px;width:100%}
+.stgGuide{margin:0;white-space:pre-wrap;font-size:12.5px;line-height:1.6;color:var(--ink-soft);max-height:220px;overflow:auto}
+.stgStats{margin:0 0 10px}
+.stgSheetW{max-height:calc(100vh - 140px);overflow:auto}
+.stgSheet{table-layout:fixed;width:max-content;border-collapse:separate;border-spacing:0}
+.stgSheet th,.stgSheet td{padding:6px 8px;font-size:12.5px;line-height:1.5;vertical-align:top;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid var(--line);border-right:1px solid var(--line);background:var(--surface)}
+.stgSheet thead th{position:sticky;top:0;z-index:2;background:var(--sunk);font-weight:700;white-space:normal;vertical-align:middle}
+.stgSheet .fz{position:sticky;z-index:1}.stgSheet thead .fz{z-index:3}
+.stgSheet tbody tr{cursor:pointer}.stgSheet tbody tr:hover td{background:var(--accent-soft)}
+.stgSheet .sel{height:30px;width:100%}
+.stId{white-space:nowrap;font-weight:700;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.stBulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin:0 0 10px;border:1px solid var(--accent);border-radius:var(--r-lg);background:var(--accent-soft)}
+.stBulk .sel{height:32px;width:auto}
+.stSec{display:flex;flex-direction:column;gap:10px;min-width:0}.stSec h3{margin:0;font-size:14px}
+.stSec .stRo{white-space:pre-wrap;font-size:14px;line-height:1.6;padding:6px 0}
 .cvRow.is-major td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 .cvDet td{background:var(--bg)}.cvDetGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cvDetGrid p{margin:4px 0 0;white-space:pre-wrap;font-size:14px;line-height:1.6;color:var(--ink-soft)}
@@ -1648,6 +1668,7 @@ body{font-family:var(--font-ui);letter-spacing:-.01em}
   <div class="area" id="eventOpsArea" hidden></div>
   <div class="area" id="manualsArea" hidden></div>
   <div class="area" id="regressArea" hidden></div>
+  <div class="area" id="stgArea" hidden></div>
   <div class="area" id="annualArea" hidden></div>
   <div class="area" id="menusArea" hidden></div>
 </div>
@@ -1996,7 +2017,7 @@ let modeFromUser=false; // 저장된 화면·#해시로 정해졌으면 기본 �
 try{const s=JSON.parse(localStorage.getItem('wb-ui')||'{}');modeFromUser=!!s.mode&&s.mode!=='perms';Object.assign(state,s);if(state.mode==='perms')state.mode='menus';state.pAnchor=null;state.pBasis='active';state.period='all';if(state.view==='matrix')state.view='list';}catch(e){}
 {let sm=null;try{sm=sessionStorage.getItem('wb-mode');}catch(e){}state.mode=sm||'home';modeFromUser=!!sm;if(!sm)state.view='board';} // 새로 접속하면 홈, 같은 탭 새로고침은 보던 화면
 // 링크 끝의 #report 같은 이름은 같은 탭 새로고침에서만 씀. 처음 접속은 무조건 홈
-{const h=location.hash.slice(1);if(modeFromUser&&['home','notice','tasks','staff','leave','report','hours','history','annual','menus','perms','accounts','eventops','manuals','regress'].includes(h)){state.mode=h==='perms'?'menus':h;modeFromUser=true;try{sessionStorage.setItem('wb-picked','1');}catch(e){}}}
+{const h=location.hash.slice(1);if(modeFromUser&&['home','notice','tasks','staff','leave','report','hours','history','annual','menus','perms','accounts','eventops','manuals','regress','stg'].includes(h)){state.mode=h==='perms'?'menus':h;modeFromUser=true;try{sessionStorage.setItem('wb-picked','1');}catch(e){}}}
 // 열린 접이식 메뉴는 바깥을 누르거나 항목을 고르면 닫음
 document.addEventListener('click',e=>{document.querySelectorAll('details.menu[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.menuList button'))d.open=false;});});
 function persistUI(){modeFromUser=true;try{sessionStorage.setItem('wb-mode',state.mode);}catch(e){}try{localStorage.setItem('wb-ui',JSON.stringify({mode:state.mode,period:state.period,pBasis:state.pBasis,view:state.view,project:state.project,part:state.part,sort:state.sort,status:state.status,assignee:state.assignee,late:state.late,sview:state.sview,cf:state.cf,post:state.post,yfold:state.yfold,lsort:state.lsort}));}catch(e){}}
@@ -2007,7 +2028,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 /* ---------- 메뉴(GNB): 정의 + 저장된 설정(settings/menus: order·names·access)으로 그림 ---------- */
 const BASE_GRPS=[['work','업무 관리'],['people','인사'],['admin','관리자']];
 let MENU_GRPS=BASE_GRPS;
-const BASE_ITEMS=[['home','home','홈'],['tasks','work','업무 관리'],['report','work','주간 보고'],['eventops','work','이벤트 운영'],['manuals','work','매뉴얼 관리'],['regress','work','회귀 검증'],['leave','people','일정·연차 관리'],['notice','people','공지'],
+const BASE_ITEMS=[['home','home','홈'],['tasks','work','업무 관리'],['report','work','주간 보고'],['eventops','work','이벤트 운영'],['manuals','work','매뉴얼 관리'],['regress','work','회귀 검증'],['stg','work','STG 회귀 검증'],['leave','people','일정·연차 관리'],['notice','people','공지'],
   ['staff','admin','인력 관리'],['accounts','admin','계정 관리'],['history','admin','변경 이력'],['menus','admin','메뉴 관리']];
 let MENU_ITEMS=BASE_ITEMS, CUSTOM=[];
 // 사용자 메뉴 목록을 메뉴 정의에 반영(저장된 설정, 또는 메뉴 관리에서 편집 중인 초안)
@@ -2016,7 +2037,7 @@ function syncItems(list=menuCfg.custom,grps=menuCfg.groups,cgs=menuCfg.customGro
 const customOf=k=>CUSTOM.find(c=>c.id===k);
 const safeUrl=u=>/^https?:\/\/[^\s]+$/i.test(String(u||'').trim())?String(u).trim():'';
 const NAV_ICO={"manuals":"<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5\"/><path d=\"M8 7h8M8 11h6\"/></svg>","eventops":"<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z\"/><path d=\"M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11\"/></svg>","link":"<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1\"/></svg>","accounts":"<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"8\" r=\"3.5\"/><path d=\"M3.5 20c0-3.3 2.9-6 6.5-6 1.3 0 2.5.3 3.5.9\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/><path d=\"M17.5 13.5v1.5M17.5 20v1.5M21.5 17.5H20M15 17.5h-1.5\"/></svg>","tasks": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1M9 11h6M9 15h4\"/></svg>", "report": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h6\"/></svg>", "history": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"/><path d=\"M3 3v5h5M12 7v5l3 2\"/></svg>", "staff": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3 2.8 3 6\"/></svg>", "leave": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>", "grp:work": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18\"/></svg>", "grp:people": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3 2.8 3 6\"/></svg>", "annual": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4\"/></svg>", "menus": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/></svg>", "perms": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4M12 15v2\"/></svg>", "grp:admin": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>"};
-NAV_ICO.regress='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>';
+NAV_ICO.regress='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>';NAV_ICO.stg=NAV_ICO.regress;
 let menuCfg={}, navKey='', sideDraw=()=>{};
 // 관리자: 서버는 wb_admins(adminUI), 아티팩트는 편집 권한(canWrite)
 const isAdminUser=()=>canWrite&&(typeof adminUI!=='function'||adminUI());
@@ -2168,7 +2189,7 @@ function applyMode(){
   if(menuCfg.home==='annual')menuCfg.home='leave';
   renderNav();
   if(storeReady&&!menuOpen(state.mode))state.mode=firstMenu(); // 숨긴 메뉴로 들어오면(#해시·저장된 화면) 첫 메뉴로
-  const AREAS={home:'homeArea',notice:'noticeArea',tasks:'taskArea',staff:'staffArea',leave:'leaveArea',report:'reportArea',hours:'hoursArea',history:'historyArea',annual:'annualArea',menus:'menusArea',accounts:'accountsArea',eventops:'eventOpsArea',manuals:'manualsArea',regress:'regressArea'};
+  const AREAS={home:'homeArea',notice:'noticeArea',tasks:'taskArea',staff:'staffArea',leave:'leaveArea',report:'reportArea',hours:'hoursArea',history:'historyArea',annual:'annualArea',menus:'menusArea',accounts:'accountsArea',eventops:'eventOpsArea',manuals:'manualsArea',regress:'regressArea',stg:'stgArea'};
   if(customOf(state.mode))AREAS[state.mode]='linkArea';
   if(!AREAS[state.mode])state.mode='home';
   for(const [k,id] of Object.entries(AREAS))$('#'+id).hidden=state.mode!==k;
@@ -2205,6 +2226,7 @@ function renderBody(){
   if(state.mode!=='eventops')$('#mnPanel')?.remove();
   if(state.mode==='manuals'){renderManuals();return;}
   if(state.mode==='regress'){if(!document.activeElement?.matches?.('#cvQ,#regressArea .cvMemo'))renderRegress();return;}
+  if(state.mode==='stg'){if(!document.activeElement?.matches?.('#stQ,#stgArea [data-sttop]'))renderStg();return;}
   if(state.mode==='home'){renderHome();return;}
   if(state.mode==='notice'){renderNotice();return;}
   if(state.mode==='eventops'){renderEventOps();return;}
@@ -2808,6 +2830,165 @@ async function cvImport(file){
   }catch(err){if(err?.cv)toast(err.cv);else if(err?.code)handleWriteError(err);else toast('엑셀 파일을 읽지 못했어요. .xlsx로 받은 파일인지 확인해 주세요.');}
 }
 
+/* ---------- STG 회귀 검증: 원본 엑셀 '운영 회귀검증' 시트의 TC(stg_cases)와 양식(stg_layout/FO·BO).
+   TC 문서: svc, order, tcid, testerId, c0~c26(시트 열 순서 그대로). 양식은 가져올 때 시트에서 읽어 DB에 둠(코드엔 TC·양식 내용 없음) ---------- */
+let stgCases=[],stgLayout={};
+const stst={svc:'FO',res:'all',tester:'all',q:'',sel:new Set(),wide:false};
+const stL=svc=>stgLayout[svc]||null;
+const stCol=(L,name)=>{if(!L?.head)return -1;const H=L.head.map(cvKey),i=H.indexOf(name);return i>=0?i:H.findIndex(h=>h.startsWith(name));};
+const stList=(L,ci)=>{const f=L?.dv?.[ci]?.formulae?.[0];return typeof f==='string'&&f[0]==='"'&&f.endsWith('"')?f.slice(1,-1).split(',').map(s=>s.trim()):null;};
+const stCases=svc=>stgCases.filter(c=>c.svc===svc).sort((a,b)=>(a.order??0)-(b.order??0));
+const stTester=c=>members.find(m=>m.id===c.testerId)?.name||'';
+const stVal=(L,c,ci)=>ci===stCol(L,'테스터 이름')&&c.testerId?stTester(c):String(c['c'+ci]??'');
+const stResCls=v=>v==='Pass'?'cv-PASS':v==='Fail'?'cv-MAJOR':v==='보류'?'cv-MINOR':v==='N/A'?'cv-NA':'cv-NT';
+const stPill=v=>`<span class="cvPill ${stResCls(v)}">${esc(v||'미실행')}</span>`;
+const stMemOpts=()=>members.filter(m=>m.name).map(m=>[m.id,m.name]);
+let stShown=[];
+// 화면도 엑셀 시트처럼: 위쪽 '■' 블록(테스트 정보·진행 현황·작성 가이드) + 27개 열 표(원본 열 너비, 머리글·No·TC ID 고정, 숨긴 열은 접어 둠)
+const stTxt=x=>x==null?'':typeof x!=='object'?String(x):x.richText?x.richText.map(t=>t.text).join(''):x.text!=null?stTxt(x.text):'';
+function stTopHtml(L,C,RES,res){const T=L.top||[],r0=T.findIndex(row=>(row||[]).some(c=>stTxt(c?.v).startsWith('■')));if(r0<0)return '';
+  const cv=(r,c)=>stTxt(T[r]?.[c]?.v).trim(),cnt=k=>C.filter(c=>res(c)===k).length,tot=C.length,P=cnt('Pass'),F=cnt('Fail'),NA=cnt('N/A'),H=cnt('보류'),pct=x=>Math.round(x*100)+'%';
+  const calc={'총 TC':tot,Pass:P,Fail:F,'N/A':NA,'보류':H,'미실행':tot-P-F-NA-H,'진행률':tot-NA?pct((P+F)/(tot-NA)):'0%','결함률':P+F?pct(F/(P+F)):'0%'};
+  const secs=[];(T[r0]||[]).forEach((c,ci)=>{const t=stTxt(c?.v);if(t.startsWith('■'))secs.push([ci,t.replace('■','').trim()]);});
+  const rows=[];for(let r=r0+1;r<L.h-1;r++)rows.push(r);
+  return `<div class="stgTop">${secs.map(([ci,t])=>{
+    if(/진행/.test(t))return `<section class="panel stgBox"><h3>${esc(t)}</h3><div class="stgKV">${rows.filter(r=>cv(r,ci)).map(r=>`<span>${esc(cv(r,ci))}</span><b>${esc(String(calc[cv(r,ci)]??''))}</b>`).join('')}</div></section>`;
+    if(/가이드/.test(t))return `<section class="panel stgBox"><h3>${esc(t)}</h3><p class="stgGuide">${esc(cv(r0+1,ci))}</p></section>`;
+    return `<section class="panel stgBox"><h3>${esc(t)}</h3><div class="stgKV">${rows.filter(r=>cv(r,ci)).map(r=>`<span>${esc(cv(r,ci))}</span>${canWrite?`<input class="sel" data-sttop="${r},${ci+1}" value="${esc(cv(r,ci+1))}" aria-label="${esc(cv(r,ci))}">`:`<b>${esc(cv(r,ci+1)||'—')}</b>`}`).join('')}</div></section>`;}).join('')}</div>`;}
+function renderStg(){const area=$('#stgArea');
+  if(!storeReady){area.innerHTML='<div class="empty"><h2>불러오는 중입니다</h2></div>';return;}
+  const svc=stst.svc,L=stL(svc),C=stCases(svc),w=canWrite;
+  const tabs=`<div class="seg stgSvc" role="group" aria-label="서비스">${['FO','BO'].map(k=>`<button type="button" data-stsvc="${k}" aria-pressed="${svc===k}">${k} <span class="num">${stgCases.filter(c=>c.svc===k).length}</span></button>`).join('')}</div>`;
+  const tools=`<div class="rtool"><span class="spacer"></span>${downloads&&C.length&&L?`<button class="btn" type="button" id="stX">엑셀 저장 (${svc})</button>`:''}${w?'<button class="btn" type="button" id="stImport">엑셀 가져오기</button><input type="file" id="stFile" accept=".xlsx" hidden>':''}</div>`;
+  if(!C.length||!L){area.innerHTML=`${tools}${tabs}<div class="empty"><h2>${svc} TC가 없어요</h2><p>회귀검증용 테스트 시나리오 엑셀(.xlsx)을 '엑셀 가져오기'로 올리면 '운영 회귀검증' 시트의 TC와 양식을 그대로 가져와요.<br>FO 파일과 BO 파일을 하나씩 올려 주세요.</p></div>`;return;}
+  const ri=stCol(L,'결과'),ti=stCol(L,'테스터 이름'),RES=stList(L,ri)||['Pass','Fail','N/A','보류'],res=c=>ri<0?'':stVal(L,c,ri);
+  const cnt={};C.forEach(c=>{const v=RES.includes(res(c))?res(c):'';cnt[v]=(cnt[v]||0)+1;});
+  const stats=`<div class="cvStats stgStats"><button type="button" class="cvStat" data-stres="all" aria-pressed="${stst.res==='all'}"><span class="cvPill">전체</span><b class="num">${C.length}</b></button>${[...RES,''].map(k=>`<button type="button" class="cvStat" data-stres="${esc(k||'NT')}" aria-pressed="${stst.res===(k||'NT')}" title="이 결과만 보기">${stPill(k)}<b class="num">${cnt[k]||0}</b></button>`).join('')}</div>`;
+  const q=stst.q.trim().toLowerCase();
+  const S=C.filter(c=>(stst.res==='all'||(stst.res==='NT'?!RES.includes(res(c)):res(c)===stst.res))
+    &&(stst.tester==='all'||(stst.tester===''?!c.testerId:c.testerId===stst.tester))
+    &&(!q||L.head.some((_,ci)=>stVal(L,c,ci).toLowerCase().includes(q))));
+  stShown=S;for(const id of [...stst.sel])if(!C.some(c=>c.id===id))stst.sel.delete(id);
+  const used=[...new Set(C.map(c=>c.testerId).filter(Boolean))].map(id=>[id,members.find(m=>m.id===id)?.name||'(삭제된 회원)']);
+  const hid=L.head.map((_,ci)=>!!L.cols?.[ci]?.hidden&&ci!==ti),nHid=hid.filter(Boolean).length,vis=L.head.map((_,ci)=>ci).filter(ci=>stst.wide||!hid[ci]);
+  const filt=`<div class="cvFilt"><select class="sel" id="stFT" aria-label="테스터">${optH([['all','테스터 전체'],['','미지정'],...used],stst.tester)}</select>
+    <label class="searchBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="stQ" type="search" placeholder="TC ID · 시나리오 · 내용 검색" value="${esc(stst.q)}" aria-label="검색"></label><span class="legend">${S.length}건</span>
+    ${nHid?`<span class="spacer"></span><button type="button" class="btn ghost sm" id="stWide" aria-pressed="${stst.wide}">${stst.wide?`숨긴 열 ${nHid}개 접기`:`숨긴 열 ${nHid}개 펼치기`}</button>`:''}</div>`;
+  const n=stst.sel.size,bulk=w&&n?`<div class="stBulk"><b>${n}건 선택</b><select class="sel" id="stBulkT" aria-label="지정할 테스터">${optH([['','테스터 고르기'],...stMemOpts(),['-','(지정 해제)']],'')}</select><button class="btn primary sm" type="button" id="stBulkGo">테스터 지정</button><button class="btn ghost sm" type="button" id="stBulkClr">선택 취소</button></div>`:'';
+  // 열 너비: 엑셀 너비(글자 수) → px. 고정 열(선택·No·TC ID)은 왼쪽 위치를 차례로 더함
+  const px=ci=>Math.round((L.cols?.[ci]?.w||9)*7.5+12),fz={};let left=w?36:0;[0,1].forEach(ci=>{if(vis.includes(ci)){fz[ci]=left;left+=px(ci);}});
+  const memo=stMemOpts(),allOn=S.length&&S.every(c=>stst.sel.has(c.id));
+  const cell=(c,ci)=>{const v=stVal(L,c,ci),lst=stList(L,ci),st=fz[ci]!=null?` class="fz" style="left:${fz[ci]}px"`:'';
+    if(ci===0)return `<td${st}>${c.order??''}</td>`;
+    if(ci===1)return `<td${st.replace('class="fz"','class="fz stId"')||' class="stId"'}><button type="button" class="cvItem" data-stopen title="TC 상세 보기">${esc(v)}</button></td>`;
+    if(ci===ti)return `<td>${w?`<select class="sel" data-stt aria-label="테스터 이름">${optH([['','미지정'],...memo],c.testerId||'')}</select>`:esc(v)}</td>`;
+    if(lst)return `<td>${w?`<select class="sel${ci===ri?' cvSel '+stResCls(v):''}" data-stc="${ci}" aria-label="${esc(L.head[ci])}">${optH([['',ci===ri?'미실행':''],...[...new Set([...lst,...(v?[v]:[])])].map(x=>[x,x])],v)}</select>`:ci===ri?stPill(v):esc(v)}</td>`;
+    return `<td>${esc(v)}</td>`;};
+  const rows=S.map(c=>`<tr data-st="${esc(c.id)}">${w?`<td class="fz" style="left:0"><input type="checkbox" data-stck ${stst.sel.has(c.id)?'checked':''} aria-label="${esc(c.tcid)} 선택"></td>`:''}${vis.map(ci=>cell(c,ci)).join('')}</tr>`).join('');
+  const cols=`<colgroup>${w?'<col style="width:36px">':''}${vis.map(ci=>`<col style="width:${px(ci)}px">`).join('')}</colgroup>`;
+  const thead=`<tr>${w?`<th class="fz" style="left:0"><input type="checkbox" id="stAll" ${allOn?'checked':''} aria-label="보이는 TC 모두 선택"></th>`:''}${vis.map(ci=>`<th${fz[ci]!=null?` class="fz" style="left:${fz[ci]}px"`:''}>${esc(L.head[ci])}</th>`).join('')}</tr>`;
+  area.innerHTML=`${tools}${tabs}${stTopHtml(L,C,RES,res)}${stats}${filt}${bulk}<div class="statWrap stgSheetW"><table class="stgSheet">${cols}<thead>${thead}</thead><tbody>${rows||`<tr><td colspan="${vis.length+(w?1:0)}" class="legend">조건에 맞는 TC가 없어요.</td></tr>`}</tbody></table></div>`;
+}
+async function stSave(c,patch){patch.updatedAt=new Date().toISOString();const before={...c};Object.assign(c,patch);
+  try{await db.collection('stg_cases').doc(c.id).update(patch);return true;}catch(err){Object.keys(patch).forEach(k=>{c[k]=before[k];});handleWriteError(err);return false;}}
+const stTesterPatch=(L,mid)=>{const ti=stCol(L,'테스터 이름'),p={testerId:mid||''};if(ti>=0)p['c'+ti]=members.find(m=>m.id===mid)?.name||'';return p;};
+async function stAssign(ids,mid){const L=stL(stst.svc);let n=0;for(const id of ids){const c=stgCases.find(x=>x.id===id);if(c&&await stSave(c,stTesterPatch(L,mid)))n++;}return n;}
+// TC 상세 팝업: 왼쪽 시나리오(구분~우선순위), 오른쪽 테스트 결과(결과~끝). 칸에서 나가면 그 칸만 저장
+function stOpen(id){const c=stgCases.find(x=>x.id===id);if(!c)return;const L=stL(c.svc);if(!L)return;const w=canWrite,ti=stCol(L,'테스터 이름'),ri=stCol(L,'결과');
+  const fld=ci=>{const h=L.head[ci],v=stVal(L,c,ci),lst=stList(L,ci),lab=`<label for="stF${ci}">${esc(h)}</label>`;
+    if(!w)return `<div class="f full"><label>${esc(h)}</label><div class="stRo">${esc(v||'—')}</div></div>`;
+    if(ci===ti)return `<div class="f full">${lab}<select id="stF${ci}" data-stf="${ci}">${optH([['','미지정'],...stMemOpts()],c.testerId||'')}</select></div>`;
+    if(lst)return `<div class="f full">${lab}<select id="stF${ci}" data-stf="${ci}">${optH([['',''],...[...new Set([...lst,...(v?[v]:[])])].map(x=>[x,x])],v)}</select></div>`;
+    const long=v.includes('\n')||v.length>40||/시나리오|조건|절차|결과|의견|비고/.test(h);
+    return `<div class="f full">${lab}${long?`<textarea id="stF${ci}" data-stf="${ci}" rows="${Math.min(8,Math.max(2,v.split('\n').length+1))}">${esc(v)}</textarea>`:`<input id="stF${ci}" data-stf="${ci}" value="${esc(v)}">`}</div>`;};
+  const cut=ri>0?ri:Math.ceil(L.head.length/2),idx=a=>a.filter(ci=>L.head[ci]&&ci>1);
+  const left=idx([...Array(cut).keys()]),right=idx([...Array(L.head.length).keys()].slice(cut));
+  $('#modalRoot').innerHTML=`<div class="overlay" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="stPopT" style="max-width:1000px"><header><h2 id="stPopT"><span class="stId">${esc(c.tcid)}</span> ${esc(stVal(L,c,stCol(L,'테스트 시나리오')))}</h2><span class="spacer"></span><span class="legend" id="stSaved" aria-live="polite"></span><button class="btn ghost" type="button" id="xClose">닫기</button></header>
+    <div class="body"><section class="stSec"><h3>시나리오</h3>${left.map(fld).join('')}</section><section class="stSec"><h3>테스트 결과</h3>${right.map(fld).join('')}</section></div></div></div>`;
+  $('#xClose').onclick=closeModal;$('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')closeModal();});
+  $('#ov').addEventListener('change',async e=>{const el=e.target;if(el.dataset.stf==null)return;const ci=+el.dataset.stf;
+    const patch=ci===ti?stTesterPatch(L,el.value):{['c'+ci]:el.tagName==='SELECT'?el.value:el.value.replace(/\s+$/,'')};
+    if(Object.keys(patch).every(k=>String(c[k]??'')===String(patch[k])))return;
+    if(await stSave(c,patch)){$('#stSaved').textContent=`저장됨 ${new Date().toTimeString().slice(0,5)}`;render();}});
+  setTimeout(()=>$('#xClose')?.focus(),0);}
+onArea('#stgArea','click',e=>{const b=e.target.closest('button');
+  if(!b){const tr=e.target.closest('tr[data-st]');if(tr&&!e.target.closest('input,select,label,a'))stOpen(tr.dataset.st);return;}
+  if(b.dataset.stsvc){if(stst.svc!==b.dataset.stsvc){stst.svc=b.dataset.stsvc;stst.sel.clear();stst.tester='all';stst.res='all';}render();return;}
+  if(b.dataset.stres){stst.res=stst.res===b.dataset.stres&&b.dataset.stres!=='all'?'all':b.dataset.stres;render();return;}
+  if(b.dataset.stopen!=null){stOpen(b.closest('[data-st]').dataset.st);return;}
+  if(b.id==='stImport'){$('#stFile').click();return;}
+  if(b.id==='stWide'){stst.wide=!stst.wide;render();return;}
+  if(b.id==='stBulkClr'){stst.sel.clear();render();return;}
+  if(b.id==='stBulkGo'){const v=$('#stBulkT').value;if(!v){toast('지정할 테스터를 골라 주세요.');return;}const ids=[...stst.sel],mid=v==='-'?'':v;b.disabled=true;
+    stAssign(ids,mid).then(n=>{stst.sel.clear();render();toast(mid?`${n}건을 ${members.find(m=>m.id===mid)?.name||''} 님에게 지정했어요.`:`${n}건의 테스터 지정을 해제했어요.`);});return;}
+  if(b.id==='stX'){const svc=stst.svc,L=stL(svc),label=b.textContent;b.disabled=true;b.textContent='만드는 중…';
+    (async()=>{try{const X=await loadExcel(),buf=await stXlsx(X,svc),base=String(L.file||'').replace(/\.xlsx$/i,'')||`STG_회귀검증_${svc}`;await downloads.save({filename:`${base}_${todayStr().replace(/-/g,'')}.xlsx`,data:new Blob([buf])});}
+      catch(err){if(err?.code!=='declined')toast(err?.message==='load'?'엑셀 변환 도구를 불러오지 못했어요. 잠시 후 다시 눌러 주세요':'엑셀 파일을 만들지 못했어요');}
+      finally{b.disabled=false;b.textContent=label;}})();return;}
+});
+onArea('#stgArea','change',async e=>{const el=e.target;
+  if(el.id==='stFile'){const f=el.files[0];el.value='';if(f)stImport(f);return;}
+  if(el.id==='stFT'){stst.tester=el.value;render();return;}
+  if(el.dataset.sttop){const L=stL(stst.svc),[r,ci]=el.dataset.sttop.split(',').map(Number),v=el.value.trim();if(!L||!canWrite)return;const row=L.top[r]||(L.top[r]=[]),old=row[ci];if(stTxt(old?.v)===v)return;row[ci]={v:v||null,s:old?.s||null};
+    try{await db.collection('stg_layout').doc(stst.svc).update({top:L.top,updatedAt:new Date().toISOString()});}catch(err){row[ci]=old;handleWriteError(err);}render();return;}
+  if(el.id==='stAll'){stShown.forEach(c=>el.checked?stst.sel.add(c.id):stst.sel.delete(c.id));render();return;}
+  const id=el.closest('[data-st]')?.dataset.st,c=id&&stgCases.find(x=>x.id===id);if(!c)return;
+  if(el.dataset.stck!=null){el.checked?stst.sel.add(id):stst.sel.delete(id);render();return;}
+  if(!canWrite)return;const L=stL(c.svc);
+  if(el.dataset.stt!=null){await stSave(c,stTesterPatch(L,el.value));render();return;}
+  if(el.dataset.stc!=null){await stSave(c,{['c'+el.dataset.stc]:el.value});render();}
+});
+let stqT;onArea('#stgArea','input',e=>{if(e.target.id!=='stQ')return;clearTimeout(stqT);stqT=setTimeout(()=>{stst.q=e.target.value;renderStg();liftTools();const i=$('#stQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},200);});
+// ExcelJS 셀 값 → DB에 둘 값. 다른 시트로 가는 내부 링크는 글자만, 공유 수식은 계산값만
+const stOut=v=>v==null?null:v instanceof Date?ymd(v):typeof v!=='object'?v:v.formula?{formula:v.formula}:v.sharedFormula?(v.result??null):v.hyperlink!=null&&String(v.hyperlink).startsWith('#')?(v.text??''):v;
+const stColNo=s=>[...s].reduce((n,ch)=>n*26+ch.charCodeAt(0)-64,0);
+// 엑셀 가져오기: '운영 회귀검증' 시트. 'No | TC ID' 머리글 줄 아래에서 TC ID가 있는 줄만 가져오고, 머리글까지의 위쪽 블록·열 너비·병합·드롭다운·서식을 양식으로 저장
+// 같은 TC ID가 이미 있으면 건너뜀(테스터 지정·결과 유지)
+async function stImport(file){
+  try{const X=await loadExcel(),wb=new X.Workbook();await wb.xlsx.load(await file.arrayBuffer());
+    const ws=wb.worksheets.find(x=>bnNorm(x.name).includes('운영회귀검증'))||wb.worksheets.find(x=>bnNorm(x.name).includes('회귀검증'));if(!ws)throw {cv:"'운영 회귀검증' 시트를 찾지 못했어요."};
+    const g=bnGrid(ws),txt=v=>v==null?'':v instanceof Date?ymd(v):String(v).trim();
+    const h=g.findIndex(r=>cvKey(r[0])==='No'&&cvKey(r[1])==='TC ID')+1;if(!h)throw {cv:"'No · TC ID' 머리글 줄을 찾지 못했어요."};
+    const head=(g[h-1]||[]).map(txt);while(head.length&&!head[head.length-1])head.pop();const n=head.length;
+    const rows=[];for(let r=h+1;r<=g.length;r++){const a=Array.from({length:n},(_,i)=>txt(bnAt(g,r,i+1)));if(a[1]){a.rh=ws.getRow(r).height||null;rows.push(a);}}
+    if(!rows.length)throw {cv:'가져올 TC가 없어요.'};
+    const gi=head.indexOf('구분'),sv=(rows.map(a=>a[gi]).find(x=>/^(FO|BO)$/i.test(x||''))||'').toUpperCase();
+    const svc=sv||(/BO/.test(file.name)?'BO':/FO/.test(file.name)?'FO':stst.svc);
+    // 양식: 1~머리글 줄의 값·서식, 첫 TC 줄의 서식·수식, 드롭다운(첫 TC 줄이 걸린 것), 병합, 열 너비, 틀 고정
+    const cols=Math.max(n,ws.columnCount),plain=o=>o&&Object.keys(o).length?JSON.parse(JSON.stringify(o)):null,top=[],heights=[];
+    for(let r=1;r<=h;r++){const row=ws.getRow(r);heights.push(row.height||null);const a=[];
+      for(let c=1;c<=cols;c++){const cell=row.getCell(c),slave=cell.isMerged&&cell.master&&cell.master.address!==cell.address,v=slave?null:stOut(cell.value),s=plain(cell.style);a.push(v==null&&!s?null:{v:v??null,s});}
+      top.push(a);}
+    const dr=ws.getRow(h+1),dataStyle=[],dataF=[];for(let c=1;c<=n;c++){const cell=dr.getCell(c);dataStyle.push(plain(cell.style));dataF.push(cell.value&&typeof cell.value==='object'&&cell.value.formula||null);}
+    const dv={},dvEnd={};for(const [k,val] of Object.entries(ws.dataValidations?.model||{}))for(const tok of k.split(' ')){const m=tok.match(/^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$/);if(!m)continue;
+      const ci=stColNo(m[1])-1,r1=+m[2],r2=+(m[4]||m[2]);if(ci<n&&r1<=h+1&&r2>=h+1){dv[ci]=plain(val);if(dv[ci]?.type==='list')dv[ci].formulae=(dv[ci].formulae||[]).slice(0,1);}if(ci<n&&dv[ci]&&r1>h)dvEnd[ci]=Math.max(dvEnd[ci]||0,r2);}
+    const layout={sheet:ws.name,h,head,top,heights,cols:Array.from({length:cols},(_,i)=>{const c=ws.getColumn(i+1);return {w:c.width||null,hidden:!!c.hidden,ol:c.outlineLevel||0};}),merges:(ws.model.merges||[]).filter(m=>+(m.match(/\d+/)||[0])[0]<=h),
+      dataStyle,dataF,dv,dvEnd,views:plain(ws.views)||null,file:file.name,updatedAt:new Date().toISOString(),by:myMember()?.name||''};
+    const have=new Set(stgCases.filter(c=>c.svc===svc).map(c=>c.tcid)),now=layout.updatedAt,news=[];
+    rows.forEach((a,i)=>{if(have.has(a[1]))return;have.add(a[1]);const d={svc,order:i+1,tcid:a[1],testerId:'',rh:a.rh,createdAt:now,updatedAt:now};a.forEach((v,ci)=>{if(v)d['c'+ci]=v;});news.push([evUid(),d]);});
+    const skip=rows.length-news.length;
+    const go=async()=>{await db.collection('stg_layout').doc(svc).set(layout);stgLayout[svc]=layout;
+      let k=0;for(const [id,d] of news){await db.collection('stg_cases').doc(id).set(d);evKeep(stgCases,{id,...d});if(++k%40===0)toast(`가져오는 중… ${k}/${news.length}`);}
+      stst.svc=svc;stst.sel.clear();logChange('stg','create','import',`엑셀 가져오기 · ${file.name}`,null,null,`${svc} TC ${news.length}건`);render();
+      toast(news.length?`${svc} TC ${news.length}건을 가져왔어요.`:'새로 가져올 TC가 없어요. 엑셀 양식만 새로 저장했어요.');};
+    if(!news.length){await go();return;}
+    evConfirm(`'${ws.name}' 시트에서 ${svc} TC ${news.length}건을 가져올까요?${skip?`\n이미 있는 TC ${skip}건(같은 TC ID)은 그대로 둬요.`:''}\n엑셀 양식(위쪽 정보·머리글·병합·드롭다운)도 함께 저장해요.`,go,'가져오기');
+  }catch(err){if(err?.cv)toast(err.cv);else if(err?.code)handleWriteError(err);else toast('엑셀 파일을 읽지 못했어요. .xlsx로 받은 파일인지 확인해 주세요.');}
+}
+// 엑셀 저장: 가져온 시트 양식 그대로(위쪽 블록·머리글·병합·열 너비·드롭다운·진행 현황 수식) + TC 줄
+// ponytail: 첫 TC 줄의 수식만 모든 줄에 그대로 씀(No 열 =ROW()-13처럼 줄과 무관한 수식 기준). 칸을 가리키는 수식이 생기면 줄마다 옮겨 써야 함
+async function stXlsx(X,svc){const L=stL(svc),C=stCases(svc),wb=new X.Workbook(),ws=wb.addWorksheet(L.sheet);wb.calcProperties.fullCalcOnLoad=true;
+  // 열 너비·숨김·그룹. ExcelJS는 너비 9를 기본값으로 보고 저장에서 빼 버려서 9.0001로 씀(보이는 너비는 같음)
+  (L.cols||[]).forEach((c,i)=>{const col=ws.getColumn(i+1);if(c.w)col.width=c.w===9?9.0001:c.w;if(c.hidden)col.hidden=true;if(c.ol)col.outlineLevel=c.ol;});ws.properties.outlineLevelCol=Math.max(0,...(L.cols||[]).map(c=>c.ol||0));
+  (L.top||[]).forEach((row,ri)=>{const r=ws.getRow(ri+1);if(L.heights?.[ri])r.height=L.heights[ri];(row||[]).forEach((c,ci)=>{if(!c)return;const cell=r.getCell(ci+1);if(c.s)cell.style=c.s;if(c.v!=null)cell.value=c.v;});});
+  const n=L.head.length;
+  C.forEach((c,i)=>{const r=ws.getRow(L.h+1+i);if(c.rh)r.height=c.rh;for(let ci=0;ci<n;ci++){const cell=r.getCell(ci+1),s=L.dataStyle?.[ci],f=L.dataF?.[ci],v=stVal(L,c,ci);if(s)cell.style=s;cell.value=f?{formula:f}:v===''?null:v;}});
+  const last=L.h+C.length;
+  Object.entries(L.dv||{}).forEach(([ci,dv])=>{const col=ws.getColumn(+ci+1).letter;ws.dataValidations.add(`${col}${L.h+1}:${col}${Math.max(last,L.dvEnd?.[ci]||0)}`,dv);}); // 칸마다 넣으면 ExcelJS가 범위를 겹쳐 씀
+  (L.merges||[]).forEach(m=>{try{ws.mergeCells(m);}catch(e){}});
+  if(L.views)ws.views=L.views;
+  return wb.xlsx.writeBuffer();}
+
 /* ---------- 왼쪽 메뉴: 전체 접기 · 좁은 화면 서랍 (접힘 상태는 이 브라우저에 기억) ---------- */
 (()=>{
   const shell=$('#shell');let st={fold:false,gc:[]};
@@ -2976,7 +3157,7 @@ const AV_ILLUS=(()=>{
     ['펭귄',ani('#e5f1fa','#34495e','','<ellipse cx="32" cy="41" rx="14" ry="11.5" fill="#fff"/>','#2b2b2b','<path d="M29.5 39.5h5l-2.5 3z" fill="#f2a541"/>')],
     ['개구리',ani('#eef7e8','#9ccf8f',pair(x=>`<circle cx="${x}" cy="22" r="6.5" fill="#9ccf8f"/>`,23,41),'','#9ccf8f',pair(x=>`<circle cx="${x}" cy="22" r="3.6" fill="#fff"/><circle cx="${x}" cy="22.5" r="1.9" fill="#2b2b2b"/>`,23,41))]];
   return [...L.map(([g,n,bg,skin,hair,suit,st,tie])=>({g,label:g+' 일러스트 '+n,uri:'data:image/svg+xml;base64,'+btoa(mk(bg,skin,hair,suit,st,tie))})),
-    ...A.map(([n,svg])=>({g:'동물',label:'동물 일러스트 '+n,uri:'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg)))}))];
+    ...A.map(([n,svg])=>({g:'동물',label:'동물 일러스트 '+n,uri:'data:image/svg+xml;base64,'+btoa(svg)}))];
 })();
 // 예시 캐릭터(흰 원 + 색 도형 + 간단한 표정): 프로필 사진으로 고를 수 있음. 오리지널 도안
 const AV_CHAR=(()=>{
@@ -2992,6 +3173,20 @@ const AV_CHAR=(()=>{
     ['분홍 탑',wrap('<path d="M20 12h24l14 52H6z" fill="#f4b4bb"/>',ln('M25 32h5')+ln('M35 32h5')+ln('M29 40h7'))],
     ['보라 물결',wrap('<path d="M-2 26q9-8 17 0t17 0 17 0 17 0V70H-2z" fill="#a78bfa"/>',dot(27,38)+dot(37,38)+ln('M28 44q4 3 8 0'))],
     ['주황 반달',wrap('<circle cx="32" cy="58" r="34" fill="#ff8a3d"/>',ln('M25 40q2-2 4 0')+dot(37,40)+ln('M28.5 46q3.5 2.5 7 0'))]];
+  // 동물 캐릭터 8종(둥근 몸 + 점 눈): 색 배경 위에 몸, 귀·머리 장식
+  const sh=(d,f)=>`<path d="${d}" fill="${f}" stroke="${K}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`,
+    cir=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${K}" stroke-width="1.8"/>`,
+    ani=(bg,fill,back,front='')=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="c"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#c)"><rect width="64" height="64" fill="'+bg+'"/>'+back+sh('M12 68V38Q12 15 32 15T52 38V68Z',fill)+front+'</g><circle cx="32" cy="32" r="31.5" fill="none" stroke="#e3e6ea"/>'+dot(27,35)+dot(37,35)+'</svg>',
+    arc=(n,a0,a1,f)=>Array.from({length:n},(_,i)=>{const a=(a0+(a1-a0)*i/(n-1))*Math.PI/180;return f(32+Math.cos(a),37+Math.sin(a),Math.cos(a),Math.sin(a));}).join('');
+  L.push(
+    ['고양이 모자',ani('#43b8d4','#fff',sh('M15 24 16 8 26 16Z','#a8cff7')+sh('M49 24 48 8 38 16Z','#a8cff7'),sh('M13.4 30Q14 15 32 15T50.6 30Q41 24 32 26Q23 24 13.4 30Z','#a8cff7'))],
+    ['곰',ani('#f9c4c6','#fff',cir(18,19,4.5,'#fff')+cir(46,19,4.5,'#fff'))],
+    ['토끼',ani('#fde047','#fdf0d0',sh('M23.5 18Q22 2 27 2T30.5 16Z','#fdf0d0')+sh('M40.5 18Q42 2 37 2T33.5 16Z','#fdf0d0'))],
+    ['아이',ani('#b5d06b','#fde0b8',cir(12.5,36,3.5,'#fde0b8')+cir(51.5,36,3.5,'#fde0b8'),sh('M13.4 30Q14 15 32 15T50.6 30Q45 21 32 21Q19 21 13.4 30Z','#8b5e4b'))],
+    ['사자',ani('#ffb35c','#fff7d6',arc(9,170,370,(x,y,c,s)=>cir(32+c*21,37+s*21,5,'#f6a65a'))+sh('M17 22 19 12 26 17Z','#fff7d6')+sh('M47 22 45 12 38 17Z','#fff7d6'))],
+    ['고슴도치',ani('#e57373','#fdf0dc','',arc(11,190,350,(x,y,c,s)=>ln(`M${(32+c*16).toFixed(1)} ${(38+s*18).toFixed(1)}L${(32+c*19).toFixed(1)} ${(38+s*21).toFixed(1)}`))+[44,50,56,62].map(y=>ln(`M12.5 ${y}h3`)+ln(`M51.5 ${y}h-3`)).join(''))],
+    ['호랑이',ani('#d6a0e6','#fff',cir(19,18,5,'#fff')+cir(45,18,5,'#fff')+'<circle cx="19" cy="18" r="2.4" fill="#bfe3ff"/><circle cx="45" cy="18" r="2.4" fill="#bfe3ff"/>',ln('M12.5 42h5')+ln('M12.5 48h4')+ln('M12.5 54h5')+ln('M51.5 42h-5')+ln('M51.5 48h-4')+ln('M51.5 54h-5'))],
+    ['꽃게',ani('#b2f0fa','#fde4e0',sh('M19 17Q13 9 18 6L20 10 22 6Q26 11 21 16Z','#f9a8b8')+sh('M45 17Q51 9 46 6L44 10 42 6Q38 11 43 16Z','#f9a8b8'),sh('M13 33Q14 15 32 15T51 33Q32 27 13 33Z','#f7a1ab'))]);
   return L.map(([label,svg])=>({label,uri:'data:image/svg+xml;base64,'+btoa(svg)}));
 })();
 const avPickGrid=cur=>`<div class="avGrid" role="radiogroup" aria-label="예시 캐릭터">${AV_CHAR.map((a,i)=>`<button type="button" class="avOpt" data-avp="${i}" role="radio" aria-checked="${cur===a.uri}" aria-label="${a.label}" title="${a.label}"><img src="${a.uri}" alt=""></button>`).join('')}</div>`;
@@ -3807,6 +4002,13 @@ const GUIDE={
     how:['**+ 새 회차**로 이번 점검 회차를 만들어요.',
       '케이스마다 결과를 고르고 필요하면 메모를 적어요.',
       '바뀐 것이 없는 케이스는 **동일**로 이전 회차 결과를 그대로 채워요.']},
+  stg:{can:['원본 엑셀의 운영 회귀검증 TC를 FO/BO 탭으로 나눠 보고 결과를 남길 수 있어요.',
+      '**엑셀 가져오기**로 FO·BO 파일을 올리면 TC와 엑셀 양식을 그대로 가져와요.',
+      'TC를 체크해 여러 건에 한 번에 **테스터 지정**을 할 수 있어요.',
+      '**엑셀 저장**은 원본과 같은 양식으로 받아요.'],
+    how:['FO 또는 BO 탭을 골라요.',
+      '행을 누르면 상세 팝업에서 모든 칸을 보고 고칠 수 있어요.',
+      '목록에서 테스터와 결과를 바로 고를 수도 있어요.']},
   leave:{can:['달력에서 일정·연차·업무 마감·이벤트 운영을 함께 볼 수 있어요. 위쪽 체크박스로 보일 종류를 골라요.',
       '날짜를 누르면 달력 아래에 그날의 연차·일정·배포·이벤트 목록이 나와요.',
       '목록에서 항목을 누르면 내용을 보거나 고칠 수 있어요.',
@@ -6041,7 +6243,7 @@ const HFIELDS={manual:[['title','제목'],['category','분류'],['version','버�
   site:[['title','제목'],['subtitle','설명'],['rmsTemplate','RMS 주소 규칙']],
   report:[]
 };
-const HENT={notice:'공지',regress:'회귀 검증',manual:'매뉴얼',evt:'이벤트 운영',backup:'백업',task:'업무',assign:'투입 인력',project:'프로젝트',part:'파트',member:'구성원',leave:'휴가',report:'주간 보고',site:'제목·설명'};
+const HENT={notice:'공지',regress:'회귀 검증',stg:'STG 회귀 검증',manual:'매뉴얼',evt:'이벤트 운영',backup:'백업',task:'업무',assign:'투입 인력',project:'프로젝트',part:'파트',member:'구성원',leave:'휴가',report:'주간 보고',site:'제목·설명'};
 const HACT={create:['등록','s-done'],update:['수정','s-doing'],delete:['삭제','h-del'],confirm:['확정','s-review'],unconfirm:['확정 해제','s-wait'],restore:['복원','s-review']};
 function hval(f,v){
   if(v===''||v==null)return '';
@@ -6154,6 +6356,8 @@ render();
   db.collection('manual_versions').onSnapshot(s=>{manualVers=s.docs.map(x=>({id:x.id,...x.data()}));if(state.mode==='manuals')render();},onErr);
   db.collection('cvt_cases').onSnapshot(s=>{cvtCases=s.docs.map(x=>({id:x.id,...x.data()}));if(state.mode==='regress')render();},onErr);
   db.collection('cvt_runs').onSnapshot(s=>{cvtRuns=s.docs.map(x=>({id:x.id,...x.data()}));if(state.mode==='regress')render();},onErr);
+  db.collection('stg_cases').onSnapshot(s=>{stgCases=s.docs.map(x=>({id:x.id,...x.data()}));if(state.mode==='stg')render();},onErr);
+  db.collection('stg_layout').onSnapshot(s=>{stgLayout=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));if(state.mode==='stg')render();},onErr);
   db.collection('evt_trash').onSnapshot(s=>{evtTrash=s.docs.map(x=>({id:x.id,...x.data()}));if(!evPurged){evPurged=true;trashPurge('evt');}trashDraw();if(state.mode==='eventops')render();},onErr);
   db.collection('parts').onSnapshot(s=>{
     if(s.docs.length){PARTS=s.docs.map(x=>{const d=x.data();return {k:x.id,label:d.name||'이름 없음',c:d.color||PART_COLORS[4],order:d.order??0};}).sort((a,b)=>a.order-b.order);partsStored=true;}

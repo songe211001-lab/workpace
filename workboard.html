@@ -1160,24 +1160,55 @@ input.tfIn[type=text]{width:260px}.tfNum{width:90px}
 .cvMemo{height:28px;min-width:160px;width:100%}
 /* ---------- STG 회귀 검증 ---------- */
 .stgSvc{margin:0 0 12px;width:max-content;max-width:100%}
-.stgTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.4fr);gap:12px;margin:0 0 12px}
-@media (max-width:900px){.stgTop{grid-template-columns:1fr}}
-.stgBox{padding:12px 14px;min-width:0}.stgBox h3{margin:0 0 8px;font-size:14px}
-.stgKV{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;font-size:13px}.stgKV span{color:var(--ink-soft);white-space:nowrap}.stgKV b{font-variant-numeric:tabular-nums}.stgKV .sel{height:30px;width:100%}
-.stgGuide{margin:0;white-space:pre-wrap;font-size:12.5px;line-height:1.6;color:var(--ink-soft);max-height:220px;overflow:auto}
-.stgStats{margin:0 0 10px}
-.stgSheetW{max-height:calc(100vh - 140px);overflow:auto}
-.stgSheet{table-layout:fixed;width:max-content;border-collapse:separate;border-spacing:0}
-.stgSheet th,.stgSheet td{padding:6px 8px;font-size:12.5px;line-height:1.5;vertical-align:top;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid var(--line);border-right:1px solid var(--line);background:var(--surface)}
-.stgSheet thead th{position:sticky;top:0;z-index:2;background:var(--sunk);font-weight:700;white-space:normal;vertical-align:middle}
-.stgSheet .fz{position:sticky;z-index:1}.stgSheet thead .fz{z-index:3}
-.stgSheet tbody tr{cursor:pointer}.stgSheet tbody tr:hover td{background:var(--accent-soft)}
-.stgSheet .sel{height:30px;width:100%}
+.stgSum{padding:14px 16px;margin:0 0 12px;display:flex;flex-direction:column;gap:10px}
+.stgBar{height:8px;border-radius:999px;background:var(--sunk);overflow:hidden}.stgBar i{display:block;height:100%;background:var(--ok)}
+.stgNums{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:13px;color:var(--ink-soft)}.stgNums b{color:var(--fg);font-variant-numeric:tabular-nums}
+.stgNums button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:2px 0;border-bottom:2px solid transparent}
+.stgNums button[aria-pressed="true"]{border-bottom-color:var(--accent);color:var(--fg)}.stgNums button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stgDot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.stgDot.cv-PASS{background:var(--ok)}.stgDot.cv-MAJOR{background:var(--bad)}.stgDot.cv-MINOR{background:var(--warn)}.stgDot.cv-NA{background:var(--ink-soft)}
+.stgTesters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.stgChip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.stgChip span{font-weight:500;font-size:12px;color:var(--muted)}
+.stgChip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}.stgChip[aria-pressed="true"] span{color:var(--accent-dark)}
+.stgChip.add{border-style:dashed;color:var(--ink-soft)}.stgChip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stgFind{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px}.stgFind .searchBox{margin:0;flex:1 1 280px}
+.stgList{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse} /* 기본 table min-width:1080px 해제 */
+.stgList th,.stgList td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:13px}
+.stgList th{font-size:12px;font-weight:600;color:var(--muted);background:var(--sunk)}
+.stgList tbody tr{cursor:pointer}.stgList tbody tr:hover td,.stgList tr.is-open td{background:var(--accent-soft)}
+.stgList .c-ck{width:40px}.stgList .c-id{width:150px}.stgList .c-g1{width:20%}.stgList .c-ts{width:110px}.stgList .c-res{width:96px}
+.stgList .c-id .stId{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stgClamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.stgList .c-sc small{display:block;margin-top:2px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stgList .c-ts{color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:600px){
+  .stgList thead{display:none}.stgList,.stgList tbody{display:block}
+  .stgList tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 8px;padding:12px;border-bottom:1px solid var(--line)}
+  .stgList td{display:block;padding:0;border:0;width:auto!important}
+  .stgList td.c-ck{grid-row:1/5}.stgList td.c-id{grid-column:2}.stgList td.c-res{grid-column:3;grid-row:1}
+  .stgList td.c-g1,.stgList td.c-sc,.stgList td.c-ts{grid-column:2/4}.stgList td.c-g1{font-size:12px;color:var(--muted)}
+}
 .stId{white-space:nowrap;font-weight:700;color:var(--accent-dark);font-variant-numeric:tabular-nums}
-.stBulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin:0 0 10px;border:1px solid var(--accent);border-radius:var(--r-lg);background:var(--accent-soft)}
-.stBulk .sel{height:32px;width:auto}
-.stSec{display:flex;flex-direction:column;gap:10px;min-width:0}.stSec h3{margin:0;font-size:14px}
-.stSec .stRo{white-space:pre-wrap;font-size:14px;line-height:1.6;padding:6px 0}
+/* STG 상세 패널(회귀 검증 패널과 같은 틀) */
+#stgPanel .ppHead{padding:12px 16px;gap:4px}#stgPanel .ppPath{font-size:12px}
+#stgPanel .ppHead h2{margin:0;font-size:17px;font-weight:700;line-height:1.4}
+#stgPanel .ppTop .btn{height:32px;font-size:13px;padding:0 12px;flex:none}
+#stgPanel .ppL,#stgPanel .ppRScroll{padding:14px 16px;gap:14px}
+#stgPanel .ppSecT{font-size:13px;font-weight:700;color:var(--accent-dark);margin:0}
+.stgF{display:flex;flex-direction:column;gap:4px;min-width:0}
+.stgFL{display:flex;align-items:center;gap:6px;min-height:24px;font-size:12px;font-weight:600;color:var(--muted)}.stgFL>.btn,.stgFL>.seg{margin-left:auto}
+.stgFL .btn.sm{height:24px;padding:0 6px}.stgFL .btn svg{width:14px;height:14px}
+.stgRo{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);min-height:34px}
+.stgIn{width:100%;box-sizing:border-box;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);font:inherit;font-size:13px}
+textarea.stgIn{height:auto;min-height:84px;padding:8px 10px;line-height:1.6;resize:vertical}
+.stgIn:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.stgGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.stgGrid .wide{grid-column:1/-1}
+.stgInfo{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.stgInfo h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0;font-size:13px}.stgInfo h3 .legend{margin-left:auto;font-size:12px;font-weight:400}
+.stgDev{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.stgDev summary{cursor:pointer;font-size:13px;font-weight:700}.stgDev[open] summary{margin-bottom:10px}
+.stgFoot{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}.stgFoot .spacer{flex:1}
+.stgMode button{height:24px;padding:0 8px;font-size:12px}
+@media (max-width:760px){.stgGrid{grid-template-columns:1fr}}
 .cvRow.is-major td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 .cvDet td{background:var(--bg)}.cvDetGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cvDetGrid p{margin:4px 0 0;white-space:pre-wrap;font-size:14px;line-height:1.6;color:var(--ink-soft)}
@@ -1802,7 +1833,7 @@ function applyMode(){
 }
 function render(){
   if(MN_DOC){mnDocRender();if(MN_DOC?.tab)return;} // 새 탭 문서 보기는 문서만 그림
-  renderBody();liftTools();bellPaint();cvPaneSync();
+  renderBody();liftTools();bellPaint();cvPaneSync();stgPaneSync();
 }
 function liftTools(){
   // 화면별 도구 줄(.rtool)을 헤더로. 다시 그리지 않은 경우(입력 중 보호)엔 기존 것을 둠
@@ -1825,7 +1856,7 @@ function renderBody(){
   if(state.mode!=='eventops')$('#mnPanel')?.remove();
   if(state.mode==='manuals'){renderManuals();return;}
   if(state.mode==='regress'){if(!document.activeElement?.matches?.('#cvQ,#regressArea .cvMemo'))renderRegress();return;}
-  if(state.mode==='stg'){if(!document.activeElement?.matches?.('#stQ,#stgArea [data-sttop]'))renderStg();return;}
+  if(state.mode==='stg'){if(document.activeElement?.id!=='stQ')renderStg();else stgPaneRender();return;}
   if(state.mode==='home'){renderHome();return;}
   if(state.mode==='notice'){renderNotice();return;}
   if(state.mode==='eventops'){renderEventOps();return;}
@@ -2553,7 +2584,7 @@ async function cvImport(file){
 /* ---------- STG 회귀 검증: 원본 엑셀 '운영 회귀검증' 시트의 TC(stg_cases)와 양식(stg_layout/FO·BO).
    TC 문서: svc, order, tcid, testerId, c0~c26(시트 열 순서 그대로). 양식은 가져올 때 시트에서 읽어 DB에 둠(코드엔 TC·양식 내용 없음) ---------- */
 let stgCases=[],stgLayout={};
-const stst={svc:'FO',res:'all',tester:'all',q:'',sel:new Set(),wide:false};
+const stst={svc:'FO',res:'all',tester:'all',q:'',sel:new Set(),open:null};
 const stL=svc=>stgLayout[svc]||null;
 const stCol=(L,name)=>{if(!L?.head)return -1;const H=L.head.map(cvKey),i=H.indexOf(name);return i>=0?i:H.findIndex(h=>h.startsWith(name));};
 const stList=(L,ci)=>{const f=L?.dv?.[ci]?.formulae?.[0];return typeof f==='string'&&f[0]==='"'&&f.endsWith('"')?f.slice(1,-1).split(',').map(s=>s.trim()):null;};
@@ -2564,99 +2595,156 @@ const stResCls=v=>v==='Pass'?'cv-PASS':v==='Fail'?'cv-MAJOR':v==='보류'?'cv-MI
 const stPill=v=>`<span class="cvPill ${stResCls(v)}">${esc(v||'미실행')}</span>`;
 const stMemOpts=()=>members.filter(m=>m.name).map(m=>[m.id,m.name]);
 let stShown=[];
-// 화면도 엑셀 시트처럼: 위쪽 '■' 블록(테스트 정보·진행 현황·작성 가이드) + 27개 열 표(원본 열 너비, 머리글·No·TC ID 고정, 숨긴 열은 접어 둠)
 const stTxt=x=>x==null?'':typeof x!=='object'?String(x):x.richText?x.richText.map(t=>t.text).join(''):x.text!=null?stTxt(x.text):'';
-function stTopHtml(L,C,RES,res){const T=L.top||[],r0=T.findIndex(row=>(row||[]).some(c=>stTxt(c?.v).startsWith('■')));if(r0<0)return '';
-  const cv=(r,c)=>stTxt(T[r]?.[c]?.v).trim(),cnt=k=>C.filter(c=>res(c)===k).length,tot=C.length,P=cnt('Pass'),F=cnt('Fail'),NA=cnt('N/A'),H=cnt('보류'),pct=x=>Math.round(x*100)+'%';
-  const calc={'총 TC':tot,Pass:P,Fail:F,'N/A':NA,'보류':H,'미실행':tot-P-F-NA-H,'진행률':tot-NA?pct((P+F)/(tot-NA)):'0%','결함률':P+F?pct(F/(P+F)):'0%'};
-  const secs=[];(T[r0]||[]).forEach((c,ci)=>{const t=stTxt(c?.v);if(t.startsWith('■'))secs.push([ci,t.replace('■','').trim()]);});
-  const rows=[];for(let r=r0+1;r<L.h-1;r++)rows.push(r);
-  return `<div class="stgTop">${secs.map(([ci,t])=>{
-    if(/진행/.test(t))return `<section class="panel stgBox"><h3>${esc(t)}</h3><div class="stgKV">${rows.filter(r=>cv(r,ci)).map(r=>`<span>${esc(cv(r,ci))}</span><b>${esc(String(calc[cv(r,ci)]??''))}</b>`).join('')}</div></section>`;
-    if(/가이드/.test(t))return `<section class="panel stgBox"><h3>${esc(t)}</h3><p class="stgGuide">${esc(cv(r0+1,ci))}</p></section>`;
-    return `<section class="panel stgBox"><h3>${esc(t)}</h3><div class="stgKV">${rows.filter(r=>cv(r,ci)).map(r=>`<span>${esc(cv(r,ci))}</span>${canWrite?`<input class="sel" data-sttop="${r},${ci+1}" value="${esc(cv(r,ci+1))}" aria-label="${esc(cv(r,ci))}">`:`<b>${esc(cv(r,ci+1)||'—')}</b>`}`).join('')}</div></section>`;}).join('')}</div>`;}
+// 시트 위쪽 '■ 테스트 정보' 블록의 칸들: {r, ci(값 칸), lab, v}
+function stInfoRows(L){const T=L?.top||[],r0=T.findIndex(row=>(row||[]).some(c=>stTxt(c?.v).startsWith('■')));if(r0<0)return [];
+  const ci=(T[r0]||[]).findIndex(c=>{const t=stTxt(c?.v);return t.startsWith('■')&&/정보/.test(t);});if(ci<0)return [];
+  const out=[];for(let r=r0+1;r<L.h-1;r++){const lab=stTxt(T[r]?.[ci]?.v).trim();if(lab)out.push({r,ci:ci+1,lab,v:stTxt(T[r]?.[ci+1]?.v).trim()});}return out;}
+// 목록: 요약(진행률·결과별 건수) → 테스터 칩 → 선택·검색 → 주요 열만(TC ID·대분류·시나리오·테스터·결과). 값은 오른쪽 상세 패널에서 고침
 function renderStg(){const area=$('#stgArea');
   if(!storeReady){area.innerHTML='<div class="empty"><h2>불러오는 중입니다</h2></div>';return;}
   const svc=stst.svc,L=stL(svc),C=stCases(svc),w=canWrite;
   const tabs=`<div class="seg stgSvc" role="group" aria-label="서비스">${['FO','BO'].map(k=>`<button type="button" data-stsvc="${k}" aria-pressed="${svc===k}">${k} <span class="num">${stgCases.filter(c=>c.svc===k).length}</span></button>`).join('')}</div>`;
-  const tools=`<div class="rtool"><span class="spacer"></span>${downloads&&C.length&&L?`<button class="btn" type="button" id="stX">엑셀 저장 (${svc})</button>`:''}${w?'<button class="btn" type="button" id="stImport">엑셀 가져오기</button><input type="file" id="stFile" accept=".xlsx" hidden>':''}</div>`;
-  if(!C.length||!L){area.innerHTML=`${tools}${tabs}<div class="empty"><h2>${svc} TC가 없어요</h2><p>회귀검증용 테스트 시나리오 엑셀(.xlsx)을 '엑셀 가져오기'로 올리면 '운영 회귀검증' 시트의 TC와 양식을 그대로 가져와요.<br>FO 파일과 BO 파일을 하나씩 올려 주세요.</p></div>`;return;}
-  const ri=stCol(L,'결과'),ti=stCol(L,'테스터 이름'),RES=stList(L,ri)||['Pass','Fail','N/A','보류'],res=c=>ri<0?'':stVal(L,c,ri);
-  const cnt={};C.forEach(c=>{const v=RES.includes(res(c))?res(c):'';cnt[v]=(cnt[v]||0)+1;});
-  const stats=`<div class="cvStats stgStats"><button type="button" class="cvStat" data-stres="all" aria-pressed="${stst.res==='all'}"><span class="cvPill">전체</span><b class="num">${C.length}</b></button>${[...RES,''].map(k=>`<button type="button" class="cvStat" data-stres="${esc(k||'NT')}" aria-pressed="${stst.res===(k||'NT')}" title="이 결과만 보기">${stPill(k)}<b class="num">${cnt[k]||0}</b></button>`).join('')}</div>`;
-  const q=stst.q.trim().toLowerCase();
-  const S=C.filter(c=>(stst.res==='all'||(stst.res==='NT'?!RES.includes(res(c)):res(c)===stst.res))
+  const tools=`<div class="rtool"><span class="spacer"></span>${C.length&&L?'<button class="btn" type="button" id="stInfo">시트 정보</button>':''}${downloads&&C.length&&L?`<button class="btn" type="button" id="stX">엑셀 저장 (${svc})</button>`:''}${w?'<button class="btn" type="button" id="stImport">엑셀 가져오기</button><input type="file" id="stFile" accept=".xlsx" hidden>':''}</div>`;
+  if(!C.length||!L){area.innerHTML=`${tools}${tabs}<div class="empty"><h2>${svc} TC가 없어요</h2><p>회귀검증용 테스트 시나리오 엑셀(.xlsx)을 '엑셀 가져오기'로 올리면 '운영 회귀검증' 시트의 TC와 양식을 그대로 가져와요.<br>FO 파일과 BO 파일을 하나씩 올려 주세요.</p></div>`;stgPaneRender();return;}
+  const ri=stCol(L,'결과'),RES=stList(L,ri)||['Pass','Fail','N/A','보류'],res=c=>{const v=ri<0?'':stVal(L,c,ri);return RES.includes(v)?v:'';};
+  const cnt={};C.forEach(c=>{const v=res(c);cnt[v]=(cnt[v]||0)+1;});
+  const tot=C.length,P=cnt.Pass||0,F=cnt.Fail||0,NA=cnt['N/A']||0,prog=tot-NA?(P+F)/(tot-NA):0,pct=Math.round(prog*100);
+  const num=(k,lab,n,dot)=>`<button type="button" data-stres="${esc(k)}" aria-pressed="${stst.res===k}">${dot!=null?`<span class="stgDot ${stResCls(dot)}"></span>`:''}${esc(lab)} <b>${n}</b></button>`;
+  const sum=`<div class="panel stgSum"><div class="stgBar" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${(prog*100).toFixed(1)}%"></i></div>
+    <div class="stgNums">${num('all','대상',tot)}<span>진행률 <b>${pct}%</b></span>${RES.filter(k=>k!=='N/A').map(k=>num(k,k,cnt[k]||0,k)).join('')}${num('NT','미실행',cnt['']||0,'')}${RES.includes('N/A')?num('N/A','N/A',NA,'N/A'):''}</div></div>`;
+  const chip=(k,lab,list)=>`<button type="button" class="stgChip" data-sttester="${esc(k)}" aria-pressed="${stst.tester===k}">${esc(lab)}<span>배정 ${list.length} · 실행 ${list.filter(c=>res(c)).length}</span></button>`;
+  const tids=[...new Set(C.map(c=>c.testerId).filter(Boolean))],un=C.filter(c=>!c.testerId);
+  const testers=`<div class="stgTesters">${chip('all','전체',C)}${tids.map(id=>chip(id,members.find(m=>m.id===id)?.name||'(삭제된 회원)',C.filter(c=>c.testerId===id))).join('')}${un.length?chip('','미지정',un):''}${w?'<button type="button" class="stgChip add" id="stAddT">+ 테스터 추가</button>':''}</div>`;
+  const g1=stCol(L,'대분류'),g2=stCol(L,'중분류'),sc=stCol(L,'테스트 시나리오'),q=stst.q.trim().toLowerCase();
+  const S=C.filter(c=>(stst.res==='all'||(stst.res==='NT'?!res(c):res(c)===stst.res))
     &&(stst.tester==='all'||(stst.tester===''?!c.testerId:c.testerId===stst.tester))
-    &&(!q||L.head.some((_,ci)=>stVal(L,c,ci).toLowerCase().includes(q))));
+    &&(!q||[c.tcid,stVal(L,c,g1),stVal(L,c,g2),stVal(L,c,sc)].some(v=>String(v||'').toLowerCase().includes(q))));
   stShown=S;for(const id of [...stst.sel])if(!C.some(c=>c.id===id))stst.sel.delete(id);
-  const used=[...new Set(C.map(c=>c.testerId).filter(Boolean))].map(id=>[id,members.find(m=>m.id===id)?.name||'(삭제된 회원)']);
-  const hid=L.head.map((_,ci)=>!!L.cols?.[ci]?.hidden&&ci!==ti),nHid=hid.filter(Boolean).length,vis=L.head.map((_,ci)=>ci).filter(ci=>stst.wide||!hid[ci]);
-  const filt=`<div class="cvFilt"><select class="sel" id="stFT" aria-label="테스터">${optH([['all','테스터 전체'],['','미지정'],...used],stst.tester)}</select>
-    <label class="searchBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="stQ" type="search" placeholder="TC ID · 시나리오 · 내용 검색" value="${esc(stst.q)}" aria-label="검색"></label><span class="legend">${S.length}건</span>
-    ${nHid?`<span class="spacer"></span><button type="button" class="btn ghost sm" id="stWide" aria-pressed="${stst.wide}">${stst.wide?`숨긴 열 ${nHid}개 접기`:`숨긴 열 ${nHid}개 펼치기`}</button>`:''}</div>`;
-  const n=stst.sel.size,bulk=w&&n?`<div class="stBulk"><b>${n}건 선택</b><select class="sel" id="stBulkT" aria-label="지정할 테스터">${optH([['','테스터 고르기'],...stMemOpts(),['-','(지정 해제)']],'')}</select><button class="btn primary sm" type="button" id="stBulkGo">테스터 지정</button><button class="btn ghost sm" type="button" id="stBulkClr">선택 취소</button></div>`:'';
-  // 열 너비: 엑셀 너비(글자 수) → px. 고정 열(선택·No·TC ID)은 왼쪽 위치를 차례로 더함
-  const px=ci=>Math.round((L.cols?.[ci]?.w||9)*7.5+12),fz={};let left=w?36:0;[0,1].forEach(ci=>{if(vis.includes(ci)){fz[ci]=left;left+=px(ci);}});
-  const memo=stMemOpts(),allOn=S.length&&S.every(c=>stst.sel.has(c.id));
-  const cell=(c,ci)=>{const v=stVal(L,c,ci),lst=stList(L,ci),st=fz[ci]!=null?` class="fz" style="left:${fz[ci]}px"`:'';
-    if(ci===0)return `<td${st}>${c.order??''}</td>`;
-    if(ci===1)return `<td${st.replace('class="fz"','class="fz stId"')||' class="stId"'}><button type="button" class="cvItem" data-stopen title="TC 상세 보기">${esc(v)}</button></td>`;
-    if(ci===ti)return `<td>${w?`<select class="sel" data-stt aria-label="테스터 이름">${optH([['','미지정'],...memo],c.testerId||'')}</select>`:esc(v)}</td>`;
-    if(lst)return `<td>${w?`<select class="sel${ci===ri?' cvSel '+stResCls(v):''}" data-stc="${ci}" aria-label="${esc(L.head[ci])}">${optH([['',ci===ri?'미실행':''],...[...new Set([...lst,...(v?[v]:[])])].map(x=>[x,x])],v)}</select>`:ci===ri?stPill(v):esc(v)}</td>`;
-    return `<td>${esc(v)}</td>`;};
-  const rows=S.map(c=>`<tr data-st="${esc(c.id)}">${w?`<td class="fz" style="left:0"><input type="checkbox" data-stck ${stst.sel.has(c.id)?'checked':''} aria-label="${esc(c.tcid)} 선택"></td>`:''}${vis.map(ci=>cell(c,ci)).join('')}</tr>`).join('');
-  const cols=`<colgroup>${w?'<col style="width:36px">':''}${vis.map(ci=>`<col style="width:${px(ci)}px">`).join('')}</colgroup>`;
-  const thead=`<tr>${w?`<th class="fz" style="left:0"><input type="checkbox" id="stAll" ${allOn?'checked':''} aria-label="보이는 TC 모두 선택"></th>`:''}${vis.map(ci=>`<th${fz[ci]!=null?` class="fz" style="left:${fz[ci]}px"`:''}>${esc(L.head[ci])}</th>`).join('')}</tr>`;
-  area.innerHTML=`${tools}${tabs}${stTopHtml(L,C,RES,res)}${stats}${filt}${bulk}<div class="statWrap stgSheetW"><table class="stgSheet">${cols}<thead>${thead}</thead><tbody>${rows||`<tr><td colspan="${vis.length+(w?1:0)}" class="legend">조건에 맞는 TC가 없어요.</td></tr>`}</tbody></table></div>`;
+  const n=stst.sel.size,allOn=S.length&&S.every(c=>stst.sel.has(c.id));
+  const find=`<div class="stgFind">${w?`<label class="cfItem"><input type="checkbox" id="stAll" ${allOn?'checked':''}>전체 선택</label>${n?`<span class="legend">${n}건 선택</span><button type="button" class="btn ghost sm" id="stBulkClr">선택 취소</button>`:''}`:''}
+    <label class="searchBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="stQ" type="search" placeholder="TC ID · 대분류 · 중분류 · 시나리오 검색" value="${esc(stst.q)}" aria-label="검색"></label><span class="legend">${S.length}건</span></div>`;
+  const ti=stCol(L,'테스터 이름');
+  const rows=S.map(c=>`<tr data-st="${esc(c.id)}"${stst.open===c.id?' class="is-open"':''}>${w?`<td class="c-ck"><input type="checkbox" data-stck ${stst.sel.has(c.id)?'checked':''} aria-label="${esc(c.tcid)} 선택"></td>`:''}<td class="c-id"><button type="button" class="cvItem stId" data-stopen title="${esc(c.tcid)}">${esc(c.tcid)}</button></td><td class="c-g1"><div class="stgClamp">${esc(stVal(L,c,g1))}</div></td><td class="c-sc"><b class="stgClamp">${esc(stVal(L,c,sc)||'(시나리오 없음)')}</b><small>${esc(stVal(L,c,g2))}</small></td><td class="c-ts">${esc(stTester(c)||(ti>=0?stVal(L,c,ti):'')||'—')}</td><td class="c-res">${stPill(res(c))}</td></tr>`).join('');
+  area.innerHTML=`${tools}${tabs}${sum}${testers}${find}<div class="statWrap"><table class="stgList"><thead><tr>${w?'<th class="c-ck" aria-label="선택"></th>':''}<th class="c-id">TC ID</th><th class="c-g1">대분류</th><th class="c-sc">테스트 시나리오 · 중분류</th><th class="c-ts">테스터</th><th class="c-res">결과</th></tr></thead><tbody>${rows||`<tr><td colspan="${w?6:5}" class="legend">조건에 맞는 TC가 없어요.</td></tr>`}</tbody></table></div>`;
+  stgPaneRender();
 }
 async function stSave(c,patch){patch.updatedAt=new Date().toISOString();const before={...c};Object.assign(c,patch);
   try{await db.collection('stg_cases').doc(c.id).update(patch);return true;}catch(err){Object.keys(patch).forEach(k=>{c[k]=before[k];});handleWriteError(err);return false;}}
 const stTesterPatch=(L,mid)=>{const ti=stCol(L,'테스터 이름'),p={testerId:mid||''};if(ti>=0)p['c'+ti]=members.find(m=>m.id===mid)?.name||'';return p;};
 async function stAssign(ids,mid){const L=stL(stst.svc);let n=0;for(const id of ids){const c=stgCases.find(x=>x.id===id);if(c&&await stSave(c,stTesterPatch(L,mid)))n++;}return n;}
-// TC 상세 팝업: 왼쪽 시나리오(구분~우선순위), 오른쪽 테스트 결과(결과~끝). 칸에서 나가면 그 칸만 저장
-function stOpen(id){const c=stgCases.find(x=>x.id===id);if(!c)return;const L=stL(c.svc);if(!L)return;const w=canWrite,ti=stCol(L,'테스터 이름'),ri=stCol(L,'결과');
-  const fld=ci=>{const h=L.head[ci],v=stVal(L,c,ci),lst=stList(L,ci),lab=`<label for="stF${ci}">${esc(h)}</label>`;
-    if(!w)return `<div class="f full"><label>${esc(h)}</label><div class="stRo">${esc(v||'—')}</div></div>`;
-    if(ci===ti)return `<div class="f full">${lab}<select id="stF${ci}" data-stf="${ci}">${optH([['','미지정'],...stMemOpts()],c.testerId||'')}</select></div>`;
-    if(lst)return `<div class="f full">${lab}<select id="stF${ci}" data-stf="${ci}">${optH([['',''],...[...new Set([...lst,...(v?[v]:[])])].map(x=>[x,x])],v)}</select></div>`;
-    const long=v.includes('\n')||v.length>40||/시나리오|조건|절차|결과|의견|비고/.test(h);
-    return `<div class="f full">${lab}${long?`<textarea id="stF${ci}" data-stf="${ci}" rows="${Math.min(8,Math.max(2,v.split('\n').length+1))}">${esc(v)}</textarea>`:`<input id="stF${ci}" data-stf="${ci}" value="${esc(v)}">`}</div>`;};
-  const cut=ri>0?ri:Math.ceil(L.head.length/2),idx=a=>a.filter(ci=>L.head[ci]&&ci>1);
-  const left=idx([...Array(cut).keys()]),right=idx([...Array(L.head.length).keys()].slice(cut));
-  $('#modalRoot').innerHTML=`<div class="overlay" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="stPopT" style="max-width:1000px"><header><h2 id="stPopT"><span class="stId">${esc(c.tcid)}</span> ${esc(stVal(L,c,stCol(L,'테스트 시나리오')))}</h2><span class="spacer"></span><span class="legend" id="stSaved" aria-live="polite"></span><button class="btn ghost" type="button" id="xClose">닫기</button></header>
-    <div class="body"><section class="stSec"><h3>시나리오</h3>${left.map(fld).join('')}</section><section class="stSec"><h3>테스트 결과</h3>${right.map(fld).join('')}</section></div></div></div>`;
-  $('#xClose').onclick=closeModal;$('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')closeModal();});
-  $('#ov').addEventListener('change',async e=>{const el=e.target;if(el.dataset.stf==null)return;const ci=+el.dataset.stf;
-    const patch=ci===ti?stTesterPatch(L,el.value):{['c'+ci]:el.tagName==='SELECT'?el.value:el.value.replace(/\s+$/,'')};
-    if(Object.keys(patch).every(k=>String(c[k]??'')===String(patch[k])))return;
-    if(await stSave(c,patch)){$('#stSaved').textContent=`저장됨 ${new Date().toTimeString().slice(0,5)}`;render();}});
-  setTimeout(()=>$('#xClose')?.focus(),0);}
+/* TC 상세: 오른쪽 패널(#stgPane). 고친 값은 초안(stgDraft)에 모았다가 [결과 저장]으로 바뀐 칸만 한 번에 저장 */
+const STG_INFO=['테스트 기기','OS / 버전','브라우저 / 앱 버전','앱 빌드 번호'],STG_DEV=['개발자 의견','개발 수정 완료일','개발자명','비고'];
+let stgDraft=null; // {id, vals:{tester, c0..}, base:{...}, edit:Set(왼쪽 열 고치는 중), prev:미리보기, dev:개발 확인 펼침}
+// 테스터를 정하면, 같은 테스터가 마지막으로 저장한 테스트 정보(기기·OS·브라우저·빌드)로 빈 칸을 채움
+function stgPrefill(L,c,V){if(!V.tester)return;const ks=STG_INFO.map(n=>stCol(L,n)).filter(i=>i>=0);if(ks.every(ci=>V['c'+ci]))return;
+  const src=stgCases.filter(x=>x.id!==c.id&&x.svc===c.svc&&x.testerId===V.tester&&ks.some(ci=>x['c'+ci])).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0];
+  if(src)ks.forEach(ci=>{if(!V['c'+ci]&&src['c'+ci])V['c'+ci]=String(src['c'+ci]);});}
+function stgDraftFor(c){const L=stL(c.svc),vals={tester:c.testerId||''};(L?.head||[]).forEach((_,ci)=>{vals['c'+ci]=String(c['c'+ci]??'');});if(L)stgPrefill(L,c,vals);return {id:c.id,vals,base:{...vals},edit:new Set(),prev:false,dev:false};}
+const stgDirty=()=>!!stgDraft&&Object.keys(stgDraft.vals).some(k=>stgDraft.vals[k]!==stgDraft.base[k]);
+function stgGo(id){const go=()=>{const was=stst.open;stst.open=id||null;stgDraft=null;render();
+    if(id)setTimeout(()=>$('#stgPanel')?.focus({preventScroll:true}),0);else if(was)$(`#stgArea tr[data-st="${CSS.escape(was)}"] [data-stopen]`)?.focus({preventScroll:true});};
+  if(stgDirty()&&stgDraft.id!==id){evConfirm('저장하지 않은 내용이 있어요.\n저장하지 않고 넘어갈까요?',go,'저장 안 함');return;}go();}
+function stgPaneEl(){let w=$('#stgPane');if(w)return w;w=document.createElement('div');w.className='postPane';w.id='stgPane';w.hidden=true;
+  w.innerHTML='<div class="ppScrim" aria-hidden="true"></div><section class="ppPanel" id="stgPanel" role="dialog" tabindex="-1" aria-label="TC 상세"></section>';document.body.appendChild(w);
+  const p=w.querySelector('#stgPanel');p.addEventListener('click',stgPaneClick);p.addEventListener('input',stgPaneInput);p.addEventListener('change',stgPaneInput);
+  p.addEventListener('toggle',e=>{if(stgDraft&&e.target.matches?.('.stgDev'))stgDraft.dev=e.target.open;},true);
+  w.querySelector('.ppScrim').addEventListener('click',()=>stgGo(null));return w;}
+function stgPaneSync(){const on=state.mode==='stg'&&!!stst.open&&stgCases.some(x=>x.id===stst.open);if(!on&&!$('#stgPane'))return;const w=stgPaneEl();w.hidden=!on;if(!on)$('#stgPanel').dataset.st='';}
+const STG_PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+function stgPaneRender(force){const c=stst.open&&stgCases.find(x=>x.id===stst.open);if(!c)return;const p=stgPaneEl().querySelector('#stgPanel');
+  if(!force&&p.dataset.st===c.id&&p.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))return; // 입력 중엔 다시 그리지 않음
+  if(!stgDraft||stgDraft.id!==c.id)stgDraft=stgDraftFor(c);
+  const L=stL(c.svc);if(!L)return;const d=stgDraft,V=d.vals,w=canWrite,col=n=>stCol(L,n),ri=col('결과'),ti=col('테스터 이름'),dirty=stgDirty();
+  const lab=ci=>esc(L.head[ci]||''),ro=v=>`<div class="stgRo">${esc(v||'—')}</div>`;
+  const ctl=(ci,o={})=>{const v=V['c'+ci]??'',lst=stList(L,ci),k=`c${ci}`,id=`stgF${ci}`;
+    if(!w)return ci===ri?stPill(v):ro(v);
+    if(lst)return `<select class="stgIn${ci===ri?' cvSel '+stResCls(v):''}" id="${id}" data-stk="${k}">${optH([['',ci===ri?'미실행':'선택 안 함'],...[...new Set([...lst,...(v?[v]:[])])].map(x=>[x,x])],v)}</select>`;
+    if(o.pick){const opts=[...new Set([...stCases(c.svc).map(x=>String(x[k]??'')).filter(Boolean),...(v?[v]:[])])];return `<select class="stgIn" id="${id}" data-stk="${k}">${optH([['','선택 안 함'],...opts.map(x=>[x,x])],v)}</select>`;}
+    if(o.date&&(!v||/^\d{4}-\d{2}-\d{2}$/.test(v)))return `<input type="date" class="stgIn" id="${id}" data-stk="${k}" value="${esc(v)}">`;
+    if(o.area)return `<textarea class="stgIn" id="${id}" data-stk="${k}" rows="${o.rows||4}">${esc(v)}</textarea>`;
+    return `<input class="stgIn" id="${id}" data-stk="${k}" value="${esc(v)}">`;};
+  const fld=(name,o={})=>{const ci=col(name);if(ci<0)return '';return `<div class="stgF${o.wide?' wide':''}"><label class="stgFL" for="stgF${ci}">${lab(ci)}</label>${ctl(ci,o)}</div>`;};
+  // 왼쪽 열: 시나리오(읽기, 연필 버튼으로 고침)
+  const left=(name,wide=true)=>{const ci=col(name);if(ci<0)return '';const ed=w&&d.edit.has(ci);
+    return `<div class="stgF${wide?' wide':''}"><div class="stgFL"><span>${lab(ci)}</span>${w?`<button type="button" class="btn ghost sm" data-stedit="${ci}" aria-pressed="${ed}" aria-label="${lab(ci)} ${ed?'고치기 끝':'고치기'}" title="${ed?'고치기 끝':'고치기'}">${ed?'완료':STG_PEN}</button>`:''}</div>${ed?ctl(ci,{area:true,rows:5}):ro(V['c'+ci])}</div>`;};
+  const oi=col('테스트 결과 내용'),ov=V['c'+oi]??'';
+  const note=oi<0?'':`<div class="stgF"><div class="stgFL"><label for="stgF${oi}">${lab(oi)}</label>${w?`<span class="seg stgMode" role="group" aria-label="보기 방식"><button type="button" data-stprev="0" aria-pressed="${!d.prev}">편집</button><button type="button" data-stprev="1" aria-pressed="${d.prev}">미리보기</button></span>`:''}</div>${w&&!d.prev?ctl(oi,{area:true,rows:6}):ro(ov)}</div>`;
+  const tester=ti<0?'':`<div class="stgF"><label class="stgFL" for="stgFT">${lab(ti)}</label>${w?`<select class="stgIn" id="stgFT" data-stk="tester">${optH([['','미지정'],...stMemOpts()],V.tester||'')}</select>`:ro(stVal(L,c,ti))}</div>`;
+  const path=[c.svc,[stVal(L,c,col('대분류')),stVal(L,c,col('중분류'))].filter(Boolean).join('>')].filter(Boolean).join(' · ');
+  p.innerHTML=`<div class="postView"><div class="ppHead"><div class="ppTop"><span class="ppPath"><b class="stId">${esc(c.tcid)}</b> · ${esc(path)}</span>${stPill(RES_OF(L,V['c'+ri]))}<span class="spacer"></span><button class="btn ghost" type="button" data-stclose>닫기</button></div>
+      <h2>${esc(stVal(L,c,col('테스트 시나리오'))||'(시나리오 없음)')}</h2></div>
+    <div class="ppCols"><div class="ppL"><h3 class="ppSecT">시나리오</h3><div class="stgGrid">${left('화면ID',false)}${left('유형',false)}${left('연관 화면')}${left('전제조건')}${left('테스트 절차')}${left('기대결과')}</div></div>
+      <div class="ppR"><div class="ppRScroll"><h3 class="ppSecT">테스트 결과</h3>
+        <section class="stgInfo"><h3>테스트 정보<span class="legend">입력한 값은 다음 TC에 자동으로 채워집니다</span></h3><div class="stgGrid">${tester}${STG_INFO.map(n=>fld(n)).join('')}</div></section>
+        <div class="stgGrid">${fld('결과')}${fld('최종 검수 완료일',{date:true})}${fld('우선순위',{pick:true})}${fld('개발 수정 여부')}${fld('재검수 차수')}</div>
+        ${note}
+        <details class="stgDev"${d.dev?' open':''}><summary>개발 확인</summary><div class="stgGrid">${STG_DEV.map(n=>fld(n,{wide:/의견|비고/.test(n),area:/의견|비고/.test(n),date:/완료일/.test(n)})).join('')}</div></details>
+      </div>${w?`<div class="stgFoot"><span class="legend" id="stgDirty">${dirty?'저장하지 않은 변경이 있어요':''}</span><span class="spacer"></span><button class="btn" type="button" data-strevert ${dirty?'':'disabled'}>되돌리기</button><button class="btn primary" type="button" data-stsave ${dirty?'':'disabled'}>결과 저장</button></div>`:''}</div></div></div>`;
+  p.dataset.st=c.id;p.setAttribute('aria-label','TC 상세: '+c.tcid);
+  document.querySelectorAll('#stgArea tr[data-st]').forEach(tr=>tr.classList.toggle('is-open',tr.dataset.st===c.id));}
+const RES_OF=(L,v)=>(stList(L,stCol(L,'결과'))||['Pass','Fail','N/A','보류']).includes(v)?v:'';
+function stgFootSync(){const dirty=stgDirty(),f=$('#stgPanel .stgFoot');if(!f)return;$('#stgDirty').textContent=dirty?'저장하지 않은 변경이 있어요':'';f.querySelectorAll('[data-strevert],[data-stsave]').forEach(b=>b.disabled=!dirty);}
+function stgPaneInput(e){const el=e.target,k=el.dataset?.stk;if(!k||!stgDraft||!canWrite)return;stgDraft.vals[k]=el.value;
+  const c=stgCases.find(x=>x.id===stgDraft.id),L=c&&stL(c.svc);
+  if(k==='tester'&&e.type==='change'&&c){stgPrefill(L,c,stgDraft.vals);stgPaneRender(true);$('#stgFT')?.focus();return;}
+  if(el.classList.contains('cvSel'))el.className=`stgIn cvSel ${stResCls(el.value)}`;
+  stgFootSync();}
+async function stgSaveDraft(){const d=stgDraft,c=d&&stgCases.find(x=>x.id===d.id);if(!c||!canWrite)return;const L=stL(c.svc),ti=stCol(L,'테스터 이름'),patch={};
+  Object.entries(d.vals).forEach(([k,v])=>{if(k==='tester'||k==='c'+ti)return;const t=String(v??'').replace(/\s+$/,'');if(String(c[k]??'')!==t)patch[k]=t;});
+  if((d.vals.tester||'')!==(c.testerId||''))Object.assign(patch,stTesterPatch(L,d.vals.tester));
+  if(!Object.keys(patch).length){d.base={...d.vals};stgPaneRender(true);toast('바뀐 내용이 없어요.');return;}
+  const b=$('#stgPanel [data-stsave]');if(b)b.disabled=true;
+  if(await stSave(c,patch)){const keep={dev:d.dev,prev:d.prev};stgDraft=stgDraftFor(c);Object.assign(stgDraft,keep);render();stgPaneRender(true);toast(`${c.tcid} 결과를 저장했어요.`);}
+  else if(b)b.disabled=false;}
+function stgPaneClick(e){const b=e.target.closest('button');if(!b||!stgDraft)return;const d=stgDraft;
+  if(b.dataset.stclose!=null){stgGo(null);return;}
+  if(b.dataset.stedit!=null){const ci=+b.dataset.stedit;d.edit.has(ci)?d.edit.delete(ci):d.edit.add(ci);stgPaneRender(true);(d.edit.has(ci)?$('#stgF'+ci):$(`#stgPanel [data-stedit="${ci}"]`))?.focus();return;}
+  if(b.dataset.stprev!=null){d.prev=b.dataset.stprev==='1';stgPaneRender(true);return;}
+  if(b.dataset.strevert!=null){d.vals={...d.base};d.edit.clear();stgPaneRender(true);toast('저장 전 값으로 되돌렸어요.');return;}
+  if(b.dataset.stsave!=null){stgSaveDraft();return;}}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||state.mode!=='stg'||!stst.open||$('#stgPane')?.hidden!==false||$('#modalRoot').innerHTML)return;e.preventDefault();stgGo(null);});
+// 체크한 TC에 테스터 지정
+function stgAssignModal(){const ids=[...stst.sel];if(!ids.length){toast('테스터를 지정할 TC를 먼저 체크해 주세요.');return;}
+  $('#modalRoot').innerHTML=`<div class="overlay" id="ov"><form class="modal" id="stAF" novalidate style="max-width:420px"><header><h2>테스터 지정</h2><button class="btn ghost" type="button" id="xClose">닫기</button></header>
+    <div class="body"><div class="f full"><label for="stAM">${ids.length}건에 지정할 회원</label><select id="stAM">${optH([['','회원 고르기'],...stMemOpts(),['-','(지정 해제)']],'')}</select></div></div>
+    <footer><span class="err" id="stAErr"></span><div class="r"><button class="btn" type="button" id="stACancel">취소</button><button class="btn primary" type="submit" id="stASave">지정</button></div></footer></form></div>`;
+  $('#xClose').onclick=$('#stACancel').onclick=closeModal;$('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')closeModal();});
+  $('#stAF').addEventListener('submit',async e=>{e.preventDefault();const v=$('#stAM').value;if(!v){$('#stAErr').textContent='회원을 골라 주세요.';return;}$('#stASave').disabled=true;
+    const mid=v==='-'?'':v,n=await stAssign(ids,mid);closeModal();stst.sel.clear();if(stgDraft&&ids.includes(stgDraft.id)&&!stgDirty())stgDraft=null;render();
+    toast(mid?`${n}건을 ${members.find(m=>m.id===mid)?.name||''} 님에게 지정했어요.`:`${n}건의 테스터 지정을 해제했어요.`);});
+  setTimeout(()=>$('#stAM').focus(),0);}
+// 시트 정보: 엑셀 시트 위쪽 '테스트 정보' 칸(테스터 이름·테스트 일자·회차 등). 엑셀 저장 때 그 칸에 들어감
+function stgInfoModal(){const svc=stst.svc,L=stL(svc),R=stInfoRows(L),w=canWrite;if(!R.length){toast('이 시트에는 테스트 정보 칸이 없어요.');return;}
+  $('#modalRoot').innerHTML=`<div class="overlay" id="ov"><form class="modal" id="stIF" novalidate style="max-width:520px"><header><h2>시트 정보 (${svc})</h2><button class="btn ghost" type="button" id="xClose">닫기</button></header>
+    <div class="body">${R.map((x,i)=>`<div class="f"><label for="stI${i}">${esc(x.lab)}</label><input id="stI${i}" value="${esc(x.v)}" ${w?'':'disabled'}></div>`).join('')}<p class="legend" style="grid-column:1/-1;margin:0">엑셀 저장 때 시트 위쪽 '테스트 정보' 칸에 들어가요.</p></div>
+    <footer><span class="err" id="stIErr"></span><div class="r"><button class="btn" type="button" id="stICancel">취소</button>${w?'<button class="btn primary" type="submit" id="stISave">저장</button>':''}</div></footer></form></div>`;
+  $('#xClose').onclick=$('#stICancel').onclick=closeModal;$('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')closeModal();});
+  $('#stIF').addEventListener('submit',async e=>{e.preventDefault();if(!w)return;const snap=JSON.stringify(L.top);let ch=0;
+    R.forEach((x,i)=>{const v=$('#stI'+i).value.trim(),row=L.top[x.r]||(L.top[x.r]=[]),old=row[x.ci];if(stTxt(old?.v).trim()!==v){row[x.ci]={v:v||null,s:old?.s||null};ch++;}});
+    if(!ch){closeModal();return;}$('#stISave').disabled=true;
+    try{await db.collection('stg_layout').doc(svc).update({top:L.top,updatedAt:new Date().toISOString()});closeModal();toast('시트 정보를 저장했어요.');}
+    catch(err){L.top=JSON.parse(snap);$('#stISave').disabled=false;handleWriteError(err,'#stIErr');}});
+  setTimeout(()=>$('#stI0')?.focus(),0);}
 onArea('#stgArea','click',e=>{const b=e.target.closest('button');
-  if(!b){const tr=e.target.closest('tr[data-st]');if(tr&&!e.target.closest('input,select,label,a'))stOpen(tr.dataset.st);return;}
+  if(!b){const tr=e.target.closest('tr[data-st]');if(tr&&!e.target.closest('input,select,label,a'))stgGo(tr.dataset.st);return;}
   if(b.dataset.stsvc){if(stst.svc!==b.dataset.stsvc){stst.svc=b.dataset.stsvc;stst.sel.clear();stst.tester='all';stst.res='all';}render();return;}
-  if(b.dataset.stres){stst.res=stst.res===b.dataset.stres&&b.dataset.stres!=='all'?'all':b.dataset.stres;render();return;}
-  if(b.dataset.stopen!=null){stOpen(b.closest('[data-st]').dataset.st);return;}
+  if(b.dataset.stres){stst.res=stst.res===b.dataset.stres?'all':b.dataset.stres;render();return;}
+  if(b.dataset.sttester!=null){const k=b.dataset.sttester;stst.tester=stst.tester===k?'all':k;render();return;}
+  if(b.dataset.stopen!=null){stgGo(b.closest('[data-st]').dataset.st);return;}
   if(b.id==='stImport'){$('#stFile').click();return;}
-  if(b.id==='stWide'){stst.wide=!stst.wide;render();return;}
   if(b.id==='stBulkClr'){stst.sel.clear();render();return;}
-  if(b.id==='stBulkGo'){const v=$('#stBulkT').value;if(!v){toast('지정할 테스터를 골라 주세요.');return;}const ids=[...stst.sel],mid=v==='-'?'':v;b.disabled=true;
-    stAssign(ids,mid).then(n=>{stst.sel.clear();render();toast(mid?`${n}건을 ${members.find(m=>m.id===mid)?.name||''} 님에게 지정했어요.`:`${n}건의 테스터 지정을 해제했어요.`);});return;}
+  if(b.id==='stAddT'){stgAssignModal();return;}
+  if(b.id==='stInfo'){stgInfoModal();return;}
   if(b.id==='stX'){const svc=stst.svc,L=stL(svc),label=b.textContent;b.disabled=true;b.textContent='만드는 중…';
     (async()=>{try{const X=await loadExcel(),buf=await stXlsx(X,svc),base=String(L.file||'').replace(/\.xlsx$/i,'')||`STG_회귀검증_${svc}`;await downloads.save({filename:`${base}_${todayStr().replace(/-/g,'')}.xlsx`,data:new Blob([buf])});}
       catch(err){if(err?.code!=='declined')toast(err?.message==='load'?'엑셀 변환 도구를 불러오지 못했어요. 잠시 후 다시 눌러 주세요':'엑셀 파일을 만들지 못했어요');}
       finally{b.disabled=false;b.textContent=label;}})();return;}
 });
-onArea('#stgArea','change',async e=>{const el=e.target;
+onArea('#stgArea','change',e=>{const el=e.target;
   if(el.id==='stFile'){const f=el.files[0];el.value='';if(f)stImport(f);return;}
-  if(el.id==='stFT'){stst.tester=el.value;render();return;}
-  if(el.dataset.sttop){const L=stL(stst.svc),[r,ci]=el.dataset.sttop.split(',').map(Number),v=el.value.trim();if(!L||!canWrite)return;const row=L.top[r]||(L.top[r]=[]),old=row[ci];if(stTxt(old?.v)===v)return;row[ci]={v:v||null,s:old?.s||null};
-    try{await db.collection('stg_layout').doc(stst.svc).update({top:L.top,updatedAt:new Date().toISOString()});}catch(err){row[ci]=old;handleWriteError(err);}render();return;}
   if(el.id==='stAll'){stShown.forEach(c=>el.checked?stst.sel.add(c.id):stst.sel.delete(c.id));render();return;}
-  const id=el.closest('[data-st]')?.dataset.st,c=id&&stgCases.find(x=>x.id===id);if(!c)return;
-  if(el.dataset.stck!=null){el.checked?stst.sel.add(id):stst.sel.delete(id);render();return;}
-  if(!canWrite)return;const L=stL(c.svc);
-  if(el.dataset.stt!=null){await stSave(c,stTesterPatch(L,el.value));render();return;}
-  if(el.dataset.stc!=null){await stSave(c,{['c'+el.dataset.stc]:el.value});render();}
+  if(el.dataset.stck!=null){const id=el.closest('[data-st]')?.dataset.st;if(id){el.checked?stst.sel.add(id):stst.sel.delete(id);render();}}
 });
 let stqT;onArea('#stgArea','input',e=>{if(e.target.id!=='stQ')return;clearTimeout(stqT);stqT=setTimeout(()=>{stst.q=e.target.value;renderStg();liftTools();const i=$('#stQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},200);});
 // ExcelJS 셀 값 → DB에 둘 값. 다른 시트로 가는 내부 링크는 글자만, 공유 수식은 계산값만

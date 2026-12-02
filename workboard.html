@@ -1171,7 +1171,7 @@ input.tfIn[type=text]{width:260px}.tfNum{width:90px}
 .stgChip span{font-weight:500;font-size:12px;color:var(--muted)}
 .stgChip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}.stgChip[aria-pressed="true"] span{color:var(--accent-dark)}
 .stgChip.add{border-style:dashed;color:var(--ink-soft)}.stgChip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.stgFind{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px}.stgFind .searchBox{margin:0;flex:1 1 280px}
+.stgFind{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px}.stgFind .stgBulkSel{height:32px;width:auto}.stgFind .searchBox{margin:0;flex:1 1 280px}
 .stgList{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse} /* 기본 table min-width:1080px 해제 */
 .stgList th,.stgList td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:15px}
 .stgList th{font-size:13px;font-weight:600;color:var(--muted);background:var(--sunk)}
@@ -2622,7 +2622,7 @@ function renderStg(){const area=$('#stgArea');
     &&(!q||[c.tcid,stVal(L,c,g1),stVal(L,c,g2),stVal(L,c,sc)].some(v=>String(v||'').toLowerCase().includes(q))));
   stShown=S;for(const id of [...stst.sel])if(!C.some(c=>c.id===id))stst.sel.delete(id);
   const n=stst.sel.size,allOn=S.length&&S.every(c=>stst.sel.has(c.id));
-  const find=`<div class="stgFind">${w?`<label class="cfItem"><input type="checkbox" id="stAll" ${allOn?'checked':''}>전체 선택</label>${n?`<span class="legend">${n}건 선택</span><button type="button" class="btn ghost sm" id="stBulkClr">선택 취소</button>`:''}`:''}
+  const find=`<div class="stgFind">${w?`<label class="cfItem"><input type="checkbox" id="stAll" ${allOn?'checked':''}>전체 선택</label>${n?`<span class="legend">${n}건 선택</span>${ri>=0?`<select class="sel stgBulkSel" id="stBulkRes" aria-label="선택한 TC 결과 바꾸기">${optH([['','결과 바꾸기'],...RES.map(x=>[x,x]),['-','미실행 (결과 비우기)']],'')}</select><button type="button" class="btn sm primary" id="stBulkResGo">적용</button>`:''}<button type="button" class="btn ghost sm" id="stBulkClr">선택 취소</button>`:''}`:''}
     <label class="searchBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="stQ" type="search" placeholder="TC ID · 대분류 · 중분류 · 시나리오 검색" value="${esc(stst.q)}" aria-label="검색"></label><span class="legend">${S.length}건</span></div>`;
   const ti=stCol(L,'테스터 이름');
   const rows=S.map(c=>`<tr data-st="${esc(c.id)}"${stst.open===c.id?' class="is-open"':''}>${w?`<td class="c-ck"><input type="checkbox" data-stck ${stst.sel.has(c.id)?'checked':''} aria-label="${esc(c.tcid)} 선택"></td>`:''}<td class="c-id"><button type="button" class="cvItem stId" data-stopen title="${esc(c.tcid)}">${esc(c.tcid)}</button></td><td class="c-g1"><div class="stgClamp">${esc(stVal(L,c,g1))}</div></td><td class="c-sc"><b class="stgClamp">${esc(stVal(L,c,sc)||'(시나리오 없음)')}</b><small>${esc(stVal(L,c,g2))}</small></td><td class="c-ts">${esc(stTester(c)||(ti>=0?stVal(L,c,ti):'')||'—')}</td><td class="c-res">${stPill(res(c))}</td></tr>`).join('');
@@ -2704,6 +2704,14 @@ function stgPaneClick(e){const b=e.target.closest('button');if(!b||!stgDraft)ret
   if(b.dataset.strevert!=null){d.vals={...d.base};d.edit.clear();stgPaneRender(true);toast('저장 전 값으로 되돌렸어요.');return;}
   if(b.dataset.stsave!=null){stgSaveDraft();return;}}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||state.mode!=='stg'||!stst.open||$('#stgPane')?.hidden!==false||$('#modalRoot').innerHTML)return;e.preventDefault();stgGo(null);});
+// 체크한 TC의 결과를 한 번에 바꿈(미실행은 결과 비우기). 열려 있는 상세의 초안은 고치는 중이 아니면 새 값으로 다시 읽음
+function stgBulkResult(){const sel=$('#stBulkRes'),v=sel?.value,ids=[...stst.sel],L=stL(stst.svc),ri=stCol(L,'결과');
+  if(!ids.length||ri<0)return;if(!v){toast('바꿀 결과를 골라 주세요.');sel?.focus();return;}
+  const val=v==='-'?'':v,lab=val||'미실행';
+  evConfirm(`체크한 ${ids.length}건의 결과를 '${lab}'(으)로 바꿀까요?`,async()=>{let n=0;
+    for(const id of ids){const c=stgCases.find(x=>x.id===id);if(!c)continue;if(String(c['c'+ri]??'')===val){n++;continue;}if(await stSave(c,{['c'+ri]:val}))n++;}
+    if(stgDraft&&ids.includes(stgDraft.id)&&!stgDirty())stgDraft=null;stst.sel.clear();render();
+    logChange('stg','update','bulk',`결과 일괄 변경 · ${lab}`,null,null,`${stst.svc} ${n}건`);toast(`${n}건의 결과를 '${lab}'(으)로 바꿨어요.`);},'바꾸기');}
 // 체크한 TC에 테스터 지정
 function stgAssignModal(){const ids=[...stst.sel];if(!ids.length){toast('테스터를 지정할 TC를 먼저 체크해 주세요.');return;}
   $('#modalRoot').innerHTML=`<div class="overlay" id="ov"><form class="modal" id="stAF" novalidate style="max-width:420px"><header><h2>테스터 지정</h2><button class="btn ghost" type="button" id="xClose">닫기</button></header>
@@ -2734,6 +2742,7 @@ onArea('#stgArea','click',e=>{const b=e.target.closest('button');
   if(b.dataset.stopen!=null){stgGo(b.closest('[data-st]').dataset.st);return;}
   if(b.id==='stImport'){$('#stFile').click();return;}
   if(b.id==='stBulkClr'){stst.sel.clear();render();return;}
+  if(b.id==='stBulkResGo'){stgBulkResult();return;}
   if(b.id==='stAddT'){stgAssignModal();return;}
   if(b.id==='stInfo'){stgInfoModal();return;}
   if(b.id==='stX'){const svc=stst.svc,L=stL(svc),label=b.textContent;b.disabled=true;b.textContent='만드는 중…';

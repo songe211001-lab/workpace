@@ -2841,7 +2841,7 @@ async function gnbReload(mode){
   state.mode=mode;state.post=null;persistUI();
   try{if(location.hash)history.replaceState(null,'',location.pathname+location.search+'#'+mode);}catch(e){} // 주소의 #메뉴가 저장한 메뉴보다 앞서므로 맞춰 둠
   location.reload();}
-$('#btnLeaveAdd').addEventListener('click',()=>openSched());
+$('#btnLeaveAdd').addEventListener('click',()=>openSched(null,lstate.sel)); // 달력에서 고른 날짜로
 const mainEv=(t,f,o)=>['#main','#ppPanel'].forEach(q=>$(q).addEventListener(t,f,o)); // 목록과 상세 패널에 같은 처리
 mainEv('click',async e=>{
   if(e.target.closest('a,select'))return;
@@ -3248,7 +3248,7 @@ function renderLeave(){
   const tools=`<div class="rtool"><span class="spacer"></span>${canWrite?'<button class="btn" type="button" id="lAddLeave">+ 연차 신청</button>':''}</div>`;
   area.innerHTML=`${tools}${calPanel(lstate,calFilter(),true,false)}${dayListPanel(lstate.sel)}`;
 }
-onArea('#leaveArea','click',e=>{if(e.target.closest('#lAddLeave')){openLeave(null,undefined,undefined,true);return;}
+onArea('#leaveArea','click',e=>{if(e.target.closest('#lAddLeave')){openLeave(null,lstate.sel,lstate.sel,true);return;} // 달력에서 고른 날짜로
   if(e.target.closest('#dlAdd')){calAsk(lstate.sel||todayStr());return;}});
 
 /* 고른 날짜의 목록: 달력 칸과 같은 데이터(calDayMap)를 그날 하루로 다시 계산해서, 칸에서 잘린 항목까지 모두 보여 줌 */
@@ -5221,7 +5221,7 @@ function openLeave(l,date,endDate,only){
     <header><h2>${isNew?'연차 신청':ro?'연차 신청 상세':'연차 신청 수정'}</h2><button class="btn ghost" type="button" id="xClose">닫기</button></header>
     <fieldset ${ro?'disabled':''} style="border:0;margin:0;padding:0;min-width:0"><div class="body">
       <div class="f"><label for="lvMember">구성원 <b>*</b></label><select id="lvMember"><option value="">선택</option>${opt(members.filter(m=>isShown(m)||m.id===l.memberId).map(m=>[m.id,m.name]),l.memberId)}</select></div>
-      <input type="hidden" id="lvType" value="${esc(l.type||'annual')}">${l.type&&l.type!=='annual'?`<div class="f"><label>종류</label><span>${esc(ltype(l.type).label)}</span></div>`:''}
+      <div class="f"><label for="lvType">종류</label><select id="lvType">${opt(LEAVE_TYPES.filter(t=>(t.deduct&&!t.legacy)||t.k===l.type).map(t=>[t.k,t.label]),l.type||'annual')}</select></div>
       <div class="f"><label for="lvDate" id="lvDateLbl">날짜</label><input type="date" id="lvDate" value="${esc(l.date||'')}"></div>
       <div class="f" id="lvEndWrap"><label for="lvEnd">종료일</label><input type="date" id="lvEnd" value="${esc(l.endDate||l.date||'')}"></div>
       <div class="f full lvRange" id="lvRange" aria-live="polite"></div>

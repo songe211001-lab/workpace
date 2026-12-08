@@ -131,6 +131,11 @@ td.r,th.r{text-align:right}
 .dn{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);width:fit-content;padding:0 4px;border-radius:4px}
 .day.we .dn{color:var(--bad)}
 .day.today .dn{background:var(--accent-dark);color:var(--accent-fg)}
+.dnRow{display:flex;align-items:center;gap:4px;min-width:0}
+.calTag{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:600;line-height:1.6;padding:0 5px;border-radius:4px}
+.calHol{color:var(--bad);background:var(--bad-soft)}.calSwd{color:var(--accent-dark);background:var(--accent-soft)}
+.dayPanel h3 .calTag{font-size:12px}
+@media (max-width:600px){.dnRow{flex-direction:column;align-items:flex-start;gap:1px}.dnRow .calTag{max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:10px;line-height:1.3;padding:1px 3px}}
 .lv{font-size:14px;line-height:1.5;border-radius:3px;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border-left:3px solid currentColor}
 .lv:hover{filter:brightness(.96)}
 .lt-a{background:var(--accent-soft);color:var(--fg);border-left-color:var(--accent)}
@@ -3624,7 +3629,7 @@ function openProject(p){
 }
 
 /* ---------- leave (휴가 관리) ---------- */
-// 반반차(오전·오후) = 2시간 = 0.25일 (1일 8시간 기준). 여러 날 휴가는 주말을 빼고 계산하며, 공휴일은 '차감 일수'에서 직접 조정
+// 반반차(오전·오후) = 2시간 = 0.25일 (1일 8시간 기준). 여러 날 휴가는 주말과 공휴일(HOLIDAYS)을 빼고 계산
 const LEAVE_TYPES=[
   {k:'annual',label:'연차',days:1,deduct:true,multi:true,cls:'lt-a'},
   {k:'am',label:'오전 반차',days:.5,deduct:true,cls:'lt-h'},
@@ -3651,10 +3656,25 @@ const leaveOn=(memberId,d)=>d?leaves.find(l=>l.memberId===memberId&&leaveDates(l
 const taskMember=t=>(t.assigneeId&&memOf(t.assigneeId))||members.find(m=>m.name===t.assignee);
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const isWeekend=s=>{const g=new Date(s+'T00:00:00').getDay();return g===0||g===6;};
+// 공휴일(대체공휴일·임시공휴일 포함). 새로 발표되는 임시공휴일이나 다음 해 날짜는 여기에 더함
+const HOLIDAYS={
+  '2025-01-01':'신정','2025-01-27':'임시공휴일','2025-01-28':'설날 연휴','2025-01-29':'설날','2025-01-30':'설날 연휴','2025-03-01':'삼일절','2025-03-03':'대체공휴일',
+  '2025-05-05':'어린이날·부처님오신날','2025-05-06':'대체공휴일','2025-06-03':'대통령 선거일','2025-06-06':'현충일','2025-08-15':'광복절','2025-10-03':'개천절',
+  '2025-10-05':'추석 연휴','2025-10-06':'추석','2025-10-07':'추석 연휴','2025-10-08':'대체공휴일','2025-10-09':'한글날','2025-12-25':'성탄절',
+  '2026-01-01':'신정','2026-02-16':'설날 연휴','2026-02-17':'설날','2026-02-18':'설날 연휴','2026-03-01':'삼일절','2026-03-02':'대체공휴일','2026-05-05':'어린이날',
+  '2026-05-24':'부처님오신날','2026-05-25':'대체공휴일','2026-06-03':'지방선거일','2026-06-06':'현충일','2026-08-15':'광복절','2026-08-17':'대체공휴일',
+  '2026-09-24':'추석 연휴','2026-09-25':'추석','2026-09-26':'추석 연휴','2026-10-03':'개천절','2026-10-05':'대체공휴일','2026-10-09':'한글날','2026-12-25':'성탄절',
+  '2027-01-01':'신정','2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴','2027-02-09':'대체공휴일','2027-03-01':'삼일절','2027-05-05':'어린이날',
+  '2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴',
+  '2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일'};
+const holOf=s=>HOLIDAYS[s]||'';
+const isOffDay=s=>isWeekend(s)||!!HOLIDAYS[s]; // 주말·공휴일: 연차 일수에서 뺌
+// 스마트워킹데이: 매월 둘째·셋째 수요일(8~21일 사이의 수요일)
+const isSwd=s=>{const d=new Date(s+'T00:00:00'),n=d.getDate();return d.getDay()===3&&n>=8&&n<=21;};
 function eachDay(a,b){const out=[];if(!a)return out;const d=new Date(a+'T00:00:00'),e=new Date((b&&b>=a?b:a)+'T00:00:00');while(d<=e&&out.length<370){out.push(ymd(d));d.setDate(d.getDate()+1);}return out;}
-function autoDays(type,a,b){const t=ltype(type);return t.multi?eachDay(a,b).filter(d=>!isWeekend(d)).length:t.days;}
+function autoDays(type,a,b){const t=ltype(type);return t.multi?eachDay(a,b).filter(d=>!isOffDay(d)).length:t.days;}
 const leaveDays=l=>(l.days===''||l.days==null||isNaN(l.days))?autoDays(l.type,l.date,l.endDate):+l.days;
-const leaveDates=l=>ltype(l.type).multi?eachDay(l.date,l.endDate).filter(d=>!isWeekend(d)):(l.date?[l.date]:[]);
+const leaveDates=l=>ltype(l.type).multi?eachDay(l.date,l.endDate).filter(d=>!isOffDay(d)):(l.date?[l.date]:[]);
 const fmtDays=n=>(+n).toFixed(2).replace(/\.?0+$/,'');
 const quotaOf=(m,y)=>{const q=m?.quotas?.[String(y)];return q===''||q==null||isNaN(q)?null:+q;};
 const leaveLabel=l=>ltype(l.type).label+(ltype(l.type).quarter&&l.time?` ${l.time}`:'');
@@ -3711,7 +3731,8 @@ function dayListPanel(k){
     else if(tag)sub=[tag,sub].filter(Boolean).join(' · ');
     const attrs=['lid','eid','evrow'].filter(a=>c.dataset[a]).map(a=>`data-${a}="${esc(c.dataset[a])}"`).join(' ');
     return `<li class="dlRow" data-date="${k}" ${attrs} ${attrs?'tabindex="0" role="button"':''}><span class="dlK ${kk[1]}">${lab}</span><span class="dlT">${esc(title)}</span><span class="dlS">${esc(sub)}</span></li>`;});
-  return `<section class="panel dayPanel" id="dayPanel" aria-live="polite"><h3><span>${d.getMonth()+1}월 ${d.getDate()}일 (${W})</span><span class="legend">${rows.length}건</span><span class="spacer"></span>${canWrite?'<button class="btn sm" type="button" id="dlAdd">+ 이 날 등록</button>':''}</h3>
+  const hol=holOf(k),tag=hol?`<span class="calTag calHol">${esc(hol)}</span>`:isSwd(k)?'<span class="calTag calSwd">스마트워킹데이</span>':'';
+  return `<section class="panel dayPanel" id="dayPanel" aria-live="polite"><h3><span>${d.getMonth()+1}월 ${d.getDate()}일 (${W})</span>${tag}<span class="legend">${rows.length}건</span><span class="spacer"></span>${canWrite?'<button class="btn sm" type="button" id="dlAdd">+ 이 날 등록</button>':''}</h3>
     ${rows.length?`<ul class="dlList">${rows.join('')}</ul>`:'<div class="dlEmpty">이 날은 일정이 없어요.</div>'}</section>`;
 }
 // 월 달력 하나: 일정 관리(lstate, 보기 필터 state.cf)와 연차 관리(astate, 연차만)가 같이 씀
@@ -3744,8 +3765,9 @@ function calPanel(st,cf,withFilters,leaveRo){
   let cells='';
   for(const d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
     const k=ymd(d), items=byDay[k]||[];
-    const cls=['day',d.getMonth()!==cm-1?'out':'',isWeekend(k)?'we':'',k===T?'today':'',canWrite?'can':''].join(' ');
-    const sl=st.sel!==undefined;cells+=`<div class="${cls}${sl&&k===st.sel?' sel':''}" data-date="${k}"${sl?` tabindex="0" role="button" aria-pressed="${k===st.sel}" aria-label="${+k.slice(5,7)}월 ${+k.slice(8,10)}일 ${(byDay[k]||[]).length}건"`:''}><span class="dn">${d.getDate()}</span>${items.slice(0,4).join('')}${items.length>4?`<button type="button" class="more" data-more="${k}">+${items.length-4}건</button>`:''}</div>`;
+    const hol=holOf(k),swd=!hol&&isSwd(k),cls=['day',d.getMonth()!==cm-1?'out':'',isWeekend(k)||hol?'we':'',k===T?'today':'',canWrite?'can':''].join(' ');
+    const tag=hol?`<span class="calTag calHol">${esc(hol)}</span>`:swd?'<span class="calTag calSwd">스마트워킹데이</span>':'';
+    const sl=st.sel!==undefined;cells+=`<div class="${cls}${sl&&k===st.sel?' sel':''}" data-date="${k}"${sl?` tabindex="0" role="button" aria-pressed="${k===st.sel}" aria-label="${+k.slice(5,7)}월 ${+k.slice(8,10)}일${hol?' '+esc(hol):swd?' 스마트워킹데이':''} ${(byDay[k]||[]).length}건"`:''}><span class="dnRow"><span class="dn">${d.getDate()}</span>${tag}</span>${items.slice(0,4).join('')}${items.length>4?`<button type="button" class="more" data-more="${k}">+${items.length-4}건</button>`:''}</div>`;
   }
   lvDayItems=byDay;
   return `<div class="panel">
@@ -5688,7 +5710,7 @@ function openLeave(l,date,endDate,only){
     if(t.multi&&(!$('#lvEnd').value||$('#lvEnd').value<$('#lvDate').value))$('#lvEnd').value=$('#lvDate').value;
     const auto=autoDays(t.k,$('#lvDate').value,t.multi?$('#lvEnd').value:'');
     if(!daysTouched)$('#lvDays').value=auto;
-    $('#lvDaysHint').textContent=t.multi?`주말 제외 ${auto}일 · 공휴일이 끼면 직접 수정`:(t.deduct?'연차에서 차감':'연차에서 차감하지 않음');
+    $('#lvDaysHint').textContent=t.multi?`주말·공휴일 제외 ${auto}일`:(t.deduct?'연차에서 차감':'연차에서 차감하지 않음');
     const dw=v=>v?`${+v.slice(5,7)}/${+v.slice(8,10)}(${'일월화수목금토'[new Date(v+'T00:00:00').getDay()]})`:'';
     const a=$('#lvDate').value,b=t.multi?$('#lvEnd').value:a;
     $('#lvRange').innerHTML=a?`<b>${dw(a)}${b&&b!==a?` ~ ${dw(b)}`:''}</b> · ${esc(t.label)} ${fmtDays(+$('#lvDays').value||0)}일${t.multi?' <span class="hint">· 여러 날이면 종료일을 바꾸거나, 달력에서 날짜를 끌어서 고르세요</span>':''}`:'';

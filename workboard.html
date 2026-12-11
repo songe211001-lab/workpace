@@ -380,6 +380,7 @@ a.rms:hover{text-decoration:underline}
 .f input,.f select,.f textarea{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:9px 10px;width:100%}
 .f input:focus,.f select:focus,.f textarea:focus,.sel:focus,.search:focus{outline:none;border-color:var(--accent)}
 .f textarea{min-height:72px;resize:vertical}
+.capsHint{margin:4px 0 0;font-size:12px;font-weight:600;color:var(--warn)}
 .moreF{border-top:1px solid var(--line);padding-top:10px}
 .moreF>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink-soft);width:fit-content}
 .moreF>summary:hover{color:var(--accent-dark)}
@@ -2946,6 +2947,13 @@ function openWhoAmI(){
 /* ---------- task modal ---------- */
 function closeModal(){$('#modalRoot').innerHTML='';if(rtPop)rtPop.hidden=true;modalDirty=false;closeWarned=false;wlRefresh=null;}
 // 입력한 내용이 있으면 바깥 클릭·Esc·취소로 바로 닫지 않고 한 번 알려 줌. 한 번 더 하면 닫힘
+// 비밀번호 칸: Caps Lock이 켜져 있으면 칸 바로 아래에 알림(로그인·비밀번호 바꾸기 등 모든 비밀번호 칸)
+(()=>{const hintOf=el=>el.nextElementSibling?.classList?.contains('capsHint')?el.nextElementSibling:null;
+  const upd=e=>{const el=e.target;if(!(el instanceof HTMLInputElement)||el.type!=='password'||typeof e.getModifierState!=='function')return;
+    const on=e.getModifierState('CapsLock');let h=hintOf(el);
+    if(on&&!h){h=document.createElement('p');h.className='capsHint';h.setAttribute('role','status');h.textContent='Caps Lock이 켜져 있어요';el.after(h);}else if(!on&&h)h.remove();};
+  ['keydown','keyup'].forEach(t=>document.addEventListener(t,upd,true));
+  document.addEventListener('focusout',e=>{const el=e.target;if(el instanceof HTMLInputElement&&el.type==='password')hintOf(el)?.remove();},true);})();
 let modalDirty=false, closeWarned=false;
 $('#modalRoot').addEventListener('input',()=>{modalDirty=true;closeWarned=false;});
 function askClose(){if(modalDirty&&!closeWarned){closeWarned=true;toast('저장하지 않은 내용이 있어요. 한 번 더 누르면 닫혀요.');return;}closeModal();}

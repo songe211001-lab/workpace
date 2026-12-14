@@ -1497,7 +1497,10 @@ button.sfProf:hover{background:var(--sunk)}
 .gateForm label .legend{font-weight:400;margin-left:4px}
 .gatePw{position:relative}
 .gateForm .gatePw input{padding-right:64px}
-.gateForm .gatePw .btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin:0;height:28px;padding:0 8px}
+.gateForm .gatePw .btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin:0;height:28px;padding:0 8px;min-width:52px;justify-content:center;font-size:12.5px}
+.gateForm .gatePw .btn[aria-pressed="true"]{color:var(--accent-dark)}
+.gateForm .gatePw input::-ms-reveal{display:none} /* Edge 기본 눈 아이콘과 겹치지 않게 */
+.gateCard p.capsHint{display:flex;align-items:center;gap:6px;margin:6px 0 0;padding:6px 10px;border-radius:var(--r-sm);background:var(--warn-soft);border:1px solid var(--warn-border)}
 /* 로그인 화면: '테스트 시나리오 생성' 도구와 같은 모양 */
 #authGate{padding:16px}
 .gateCard{width:min(400px,100%);max-width:none;padding:28px 24px;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(15,23,42,.08)}
@@ -1873,11 +1876,16 @@ const STAFF_DOMAIN_TEXT=STAFF_DOMAINS.map(d=>'@'+d).join(' · ');
   const emailOk=email=>{if(isStaffEmail(email))return true;$g('#gErr').textContent=`${STAFF_DOMAIN_TEXT} 메일만 쓸 수 있어요.`;return false;};
   const tabs=t=>`<div class="gateTabs" role="tablist" aria-label="로그인 또는 회원가입"><button type="button" role="tab" class="gateTab" data-gt="login" aria-selected="${t==='login'}">로그인</button><button type="button" role="tab" class="gateTab" data-gt="signup" aria-selected="${t==='signup'}">회원가입</button></div>`;
   const emailField=v=>`<label for="gEmail">회사 메일</label><input id="gEmail" type="email" autocomplete="username" placeholder="name@${escH(STAFF_DOMAINS[0])}" value="${escH(v)}">`;
-  const pwField=(id,lab,ac)=>`<label for="${id}">${lab}</label><input id="${id}" type="password" autocomplete="${ac}">`;
+  // 비밀번호 칸 + 오른쪽 '보기' 버튼(누르면 입력한 비밀번호를 글자로 미리 봄). data-secret: 글자로 보이는 중에도 Caps Lock 알림 대상
+  const pwField=(id,lab,ac)=>`<label for="${id}">${lab}</label><div class="gatePw"><input id="${id}" type="password" autocomplete="${ac}" data-secret><button type="button" class="btn ghost" data-pw="${id}" aria-controls="${id}" aria-pressed="false" aria-label="비밀번호 보기">보기</button></div>`;
   gate.addEventListener('click',e=>{
     const t=e.target.closest('[data-gt]');if(t){const em=$g('#gEmail')?.value.trim()||'';t.dataset.gt==='login'?loginStep('',em):signupStep(em);return;}
-    const b=e.target.closest('[data-pw]');if(b){const i=$g('#'+b.dataset.pw),show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'숨기기':'보기';b.setAttribute('aria-pressed',String(show));}
+    const b=e.target.closest('[data-pw]');if(b){const i=$g('#'+b.dataset.pw),show=i.type==='password',at=i.selectionStart;
+      i.type=show?'text':'password';b.textContent=show?'숨기기':'보기';b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'비밀번호 숨기기':'비밀번호 보기');
+      i.focus();try{i.setSelectionRange(at??i.value.length,at??i.value.length);}catch(x){}} // 커서 자리 그대로 이어서 입력
   });
+  // 로그인·가입이 진행되면(제출) 보이던 비밀번호는 다시 가림
+  gate.addEventListener('submit',()=>gate.querySelectorAll('[data-pw][aria-pressed="true"]').forEach(b=>b.click()),true);
   // 비밀번호 두 칸 확인(가입·새 비밀번호)
   const pwPair=()=>{const p=$g('#gPw').value;if(p.length<PW_MIN)return `비밀번호는 ${PW_MIN}자 이상으로 만들어 주세요.`;if(p!==$g('#gPw2').value)return '비밀번호 확인이 달라요.';return '';};
 
@@ -3405,12 +3413,18 @@ function openNotify(){
 function closeModal(){$('#modalRoot').innerHTML='';if(rtPop)rtPop.hidden=true;modalDirty=false;closeWarned=false;wlRefresh=null;}
 // 입력한 내용이 있으면 바깥 클릭·Esc·취소로 바로 닫지 않고 한 번 알려 줌. 한 번 더 하면 닫힘
 // 비밀번호 칸: Caps Lock이 켜져 있으면 칸 바로 아래에 알림(로그인·비밀번호 바꾸기 등 모든 비밀번호 칸)
-(()=>{const hintOf=el=>el.nextElementSibling?.classList?.contains('capsHint')?el.nextElementSibling:null;
-  const upd=e=>{const el=e.target;if(!(el instanceof HTMLInputElement)||el.type!=='password'||typeof e.getModifierState!=='function')return;
+// '보기'로 글자가 보이는 중(data-secret)에도 알리고, 칸을 마우스로 누를 때도 바로 확인. 보기 버튼 묶음(.gatePw) 밖, 칸 아래에 붙임
+(()=>{const isPw=el=>el instanceof HTMLInputElement&&(el.type==='password'||el.hasAttribute('data-secret'));
+  const anchorOf=el=>el.parentElement?.classList.contains('gatePw')?el.parentElement:el;
+  const hintOf=el=>{const n=anchorOf(el).nextElementSibling;return n?.classList?.contains('capsHint')?n:null;};
+  const upd=e=>{const el=e.target;if(!isPw(el)||typeof e.getModifierState!=='function')return;
     const on=e.getModifierState('CapsLock');let h=hintOf(el);
-    if(on&&!h){h=document.createElement('p');h.className='capsHint';h.setAttribute('role','status');h.textContent='Caps Lock이 켜져 있어요';el.after(h);}else if(!on&&h)h.remove();};
-  ['keydown','keyup'].forEach(t=>document.addEventListener(t,upd,true));
-  document.addEventListener('focusout',e=>{const el=e.target;if(el instanceof HTMLInputElement&&el.type==='password')hintOf(el)?.remove();},true);})();
+    if(on&&!h){h=document.createElement('p');h.className='capsHint';h.setAttribute('role','status');h.innerHTML='<span aria-hidden="true">⇪</span> Caps Lock이 켜져 있어요. 대문자로 입력돼요.';anchorOf(el).after(h);el.setAttribute('aria-describedby',(h.id='caps-'+el.id));}
+    else if(!on&&h){h.remove();el.removeAttribute('aria-describedby');}};
+  ['keydown','keyup','mousedown'].forEach(t=>document.addEventListener(t,upd,true));
+  // 칸을 벗어나면 알림을 지움. 단, 같은 묶음의 '보기' 버튼으로 옮겨 갈 때는 유지
+  document.addEventListener('focusout',e=>{const el=e.target;if(!isPw(el))return;if(e.relatedTarget&&anchorOf(el).contains(e.relatedTarget))return;
+    if(hintOf(el)){hintOf(el).remove();el.removeAttribute('aria-describedby');}},true);})();
 let modalDirty=false, closeWarned=false;
 $('#modalRoot').addEventListener('input',()=>{modalDirty=true;closeWarned=false;});
 function askClose(){if(modalDirty&&!closeWarned){closeWarned=true;toast('저장하지 않은 내용이 있어요. 한 번 더 누르면 닫혀요.');return;}closeModal();}

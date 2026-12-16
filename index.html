@@ -6669,6 +6669,11 @@ html body .shell.fold .side{overflow-x:hidden}
 }
 @media (max-width:900px){html body .topbar .gBrand{display:none}}
 @media (max-width:900px){html body .side{margin:0;height:100%;border-radius:0 24px 24px 0;top:0}}
+/* 팝업·떠 있는 패널: 투명도 없이 불투명하게(뒤 화면이 비치지 않음) */
+html body .modal,html body .ppPanel,html body .menuList,html body .bellPop,html body .mePop,html body #mePop,html body .asList,html body .atPop,html body .evDrop,html body .gdPanel,html body .mnPanel,html body .onlineList,html body .rtPop,html body .menuPick{--surface:#ffffff;--bg:#f5f6fb;--sunk:#f1f2f8;background-color:#ffffff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1}
+html body .ppPanel{background-color:#f5f6fb!important}
+:root[data-theme="dark"] .modal,:root[data-theme="dark"] .ppPanel,:root[data-theme="dark"] .menuList,:root[data-theme="dark"] .bellPop,:root[data-theme="dark"] .mePop,:root[data-theme="dark"] #mePop,:root[data-theme="dark"] .asList,:root[data-theme="dark"] .atPop,:root[data-theme="dark"] .evDrop,:root[data-theme="dark"] .gdPanel,:root[data-theme="dark"] .mnPanel,:root[data-theme="dark"] .onlineList,:root[data-theme="dark"] .rtPop,:root[data-theme="dark"] .menuPick{--surface:#1e2235;--bg:#171a28;--sunk:#252a3e;background-color:#1e2235!important}
+:root[data-theme="dark"] .ppPanel{background-color:#171a28!important}
 </style>
 <script id="glassThemeJs">
 (()=>{ // 유리 디자인: 헤더 라이트/다크 알약, 헤더 높이 측정

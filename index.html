@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>업무 관리 대시보드</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
 <meta name="description" content="프로젝트·파트별 업무, 휴가, 투입 인력, 주간 보고를 한곳에서 관리하는 팀 업무 관리 대시보드">
 <meta property="og:type" content="website">
 <meta property="og:title" content="업무 관리 대시보드">
@@ -6525,5 +6526,132 @@ render();
 </script>
 
 </body></html>
+<style id="glassTheme">
+/* ===== 유리 효과 디자인 (파스텔 물결 배경 + 반투명 카드 + 남색 알약 버튼) ===== */
+:root{--g-bg1:#f4f6fd;--g-bg2:#eef1fb;--g-card:rgba(255,255,255,.72);--g-card2:rgba(255,255,255,.55);--g-line:rgba(255,255,255,.75);--g-edge:rgba(31,41,80,.08);
+  --g-shadow:0 10px 32px rgba(40,52,110,.08),0 1px 2px rgba(40,52,110,.05);--g-ink:#1c2233;--g-navy:#1f2a44;
+  --surface:rgba(255,255,255,.72);--bg:transparent;--line:rgba(31,41,80,.09);--sunk:rgba(255,255,255,.6);--accent:#5b6cf0;--accent-dark:#4453d6;--accent-soft:rgba(91,108,240,.12)}
+html body{background:linear-gradient(180deg,var(--g-bg1),var(--g-bg2)) fixed!important;color:var(--g-ink)}
+html body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60% 50% at 8% 75%,rgba(150,180,245,.45),transparent 70%),
+  radial-gradient(50% 45% at 95% 85%,rgba(248,212,200,.5),transparent 70%),
+  radial-gradient(40% 35% at 80% 10%,rgba(205,200,250,.35),transparent 70%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23a9c1f5' stop-opacity='.55'/><stop offset='.55' stop-color='%23c9c3f3' stop-opacity='.35'/><stop offset='1' stop-color='%23f7d9cf' stop-opacity='.45'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23c7d6fb' stop-opacity='.5'/><stop offset='1' stop-color='%23b4c4f2' stop-opacity='.35'/></linearGradient></defs><path d='M0 560 C 260 470 420 650 700 610 S 1180 470 1440 520 L1440 900 L0 900Z' fill='url(%23a)'/><path d='M0 650 C 300 600 520 760 820 700 S 1260 600 1440 640 L1440 900 L0 900Z' fill='url(%23b)'/><path d='M0 760 C 380 700 640 840 980 790 S 1320 720 1440 760' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='2'/><path d='M0 600 C 320 520 520 700 760 650 S 1200 520 1440 570' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.5'/></svg>") center bottom/100% 70% no-repeat}
+/* 유리 카드 */
+html body .panel,html body .tablebox,html body .statWrap,html body .dayPanel,html body .card{background:var(--g-card)!important;border:1px solid var(--g-line)!important;border-radius:22px!important;box-shadow:var(--g-shadow);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+/* 왼쪽 메뉴: 떠 있는 유리 패널 */
+html body .shell,html body .main,html body .wrap{background:transparent!important} /* 배경이 메뉴·본문 아래로 하나로 이어지게 */
+html body .side{background:rgba(255,255,255,.6)!important;border:1px solid var(--g-line)!important;border-radius:26px;margin:12px 0 12px 12px;height:calc(100vh - 24px);top:12px;box-shadow:var(--g-shadow);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+html body .navItem{border-radius:14px!important;color:var(--g-ink)}
+html body .navItem:hover{background:rgba(255,255,255,.7)}
+html body .navItem[aria-selected="true"]{background:#fff!important;color:var(--g-ink)!important;box-shadow:0 2px 10px rgba(40,52,110,.1)}
+html body .navItem[aria-selected="true"] .ico{color:var(--accent-dark)!important}
+/* 위 헤더: 투명 유리 띠 */
+html body .topbar{background:rgba(255,255,255,.45)!important;border-bottom:1px solid var(--g-line)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+/* 버튼: 남색 알약 주 버튼, 흰 알약 보조 버튼 */
+html body .btn{border-radius:999px!important;background:rgba(255,255,255,.75);border-color:var(--g-edge)}
+html body .btn:hover{background:#fff}
+html body .btn.primary{background:var(--g-navy)!important;border-color:var(--g-navy)!important;color:#fff!important;box-shadow:0 6px 16px rgba(31,42,68,.22)}
+html body .btn.primary:hover{background:#2a3858!important}
+html body .btn.ghost{background:transparent;border-color:transparent}
+html body .btn.ghost:hover{background:rgba(255,255,255,.7)}
+/* 알약 토글(라이트/다크처럼) */
+html body .seg,html body .stTabs,html body .vtabs{background:rgba(255,255,255,.55)!important;border:1px solid var(--g-line)!important;border-radius:999px!important;padding:3px!important}
+html body .seg button,html body .stTabs button,html body .vtab{border-radius:999px!important}
+html body .seg button[aria-pressed="true"],html body .stTabs button[aria-pressed="true"],html body .vtab[aria-selected="true"]{background:#fff!important;box-shadow:0 2px 8px rgba(40,52,110,.12);color:var(--g-ink)!important;border-color:transparent!important}
+/* 입력칸·셀렉트·검색 */
+html body .sel,html body .search,html body .searchBox,html body .f input,html body .f select,html body .f textarea{background:rgba(255,255,255,.7)!important;border-color:var(--g-edge)!important;border-radius:12px!important}
+html body .searchBox{border-radius:999px!important}
+/* 표 */
+html body table th{background:rgba(255,255,255,.45)!important}
+html body tbody tr:hover td{background:rgba(255,255,255,.55)}
+/* 모달·말풍선: 유리 */
+html body .overlay{background:rgba(30,36,70,.18)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html body .modal,html body .menuList,html body .bellPop,html body #mePop{background:rgba(255,255,255,.82)!important;border:1px solid var(--g-line)!important;border-radius:22px!important;box-shadow:0 18px 48px rgba(40,52,110,.18)!important;-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}
+html body .cvPill,html body .cvStat{border-radius:999px}
+/* 다크 */
+:root[data-theme="dark"]{--g-card:rgba(30,34,52,.62);--g-line:rgba(255,255,255,.08);--g-edge:rgba(255,255,255,.1);--g-ink:#e8eaf4;--g-navy:#e8eaf4;--surface:rgba(30,34,52,.62);--sunk:rgba(255,255,255,.05);--line:rgba(255,255,255,.08);--accent:#8b97ff;--accent-dark:#a7b0ff;--accent-soft:rgba(139,151,255,.16)}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,#141726,#10131f) fixed!important}
+:root[data-theme="dark"] body::before{opacity:.14}
+:root[data-theme="dark"] .side{background:rgba(26,30,46,.6)!important}
+:root[data-theme="dark"] .navItem[aria-selected="true"],:root[data-theme="dark"] .seg button[aria-pressed="true"],:root[data-theme="dark"] .vtab[aria-selected="true"]{background:rgba(255,255,255,.12)!important;color:#fff!important}
+:root[data-theme="dark"] .btn{background:rgba(255,255,255,.06)}
+:root[data-theme="dark"] .sel,:root[data-theme="dark"] .search,:root[data-theme="dark"] .searchBox,:root[data-theme="dark"] .f input,:root[data-theme="dark"] .f select,:root[data-theme="dark"] .f textarea,:root[data-theme="dark"] .wrap input:not([type=checkbox]):not([type=radio]),:root[data-theme="dark"] .wrap textarea{background:rgba(255,255,255,.06)!important;color:var(--g-ink)!important;border-color:rgba(255,255,255,.1)!important}
+:root[data-theme="dark"] .btn.primary{background:#e8eaf4!important;border-color:#e8eaf4!important;color:#141726!important}
+:root[data-theme="dark"] .topbar{background:rgba(20,23,38,.5)!important}
+:root[data-theme="dark"] .modal{background:rgba(30,34,52,.85)!important}
+html body .day.we,html body .day.out{background:rgba(255,255,255,.35)!important}
+html body .day.sel{background:rgba(91,108,240,.10)!important}
+:root[data-theme="dark"] .day.we,:root[data-theme="dark"] .day.out{background:rgba(255,255,255,.03)!important}
+:root[data-theme="dark"] .day.sel{background:rgba(139,151,255,.18)!important}
+
+/* ---- 2차 다듬기 ---- */
+html body,html body input,html body select,html body textarea,html body button{font-family:Pretendard,"Pretendard Variable","Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif!important;letter-spacing:-.01em}
+html body .panel,html body .tablebox,html body .statWrap,html body .dayPanel{background:rgba(255,255,255,.62)!important}
+html body::before{background:
+  radial-gradient(55% 45% at 6% 82%,rgba(140,172,245,.55),transparent 70%),
+  radial-gradient(45% 40% at 96% 92%,rgba(250,208,192,.6),transparent 70%),
+  radial-gradient(35% 30% at 70% 4%,rgba(210,204,252,.45),transparent 70%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23a9c1f5' stop-opacity='.55'/><stop offset='.55' stop-color='%23c9c3f3' stop-opacity='.35'/><stop offset='1' stop-color='%23f7d9cf' stop-opacity='.45'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23c7d6fb' stop-opacity='.5'/><stop offset='1' stop-color='%23b4c4f2' stop-opacity='.35'/></linearGradient></defs><path d='M0 560 C 260 470 420 650 700 610 S 1180 470 1440 520 L1440 900 L0 900Z' fill='url(%23a)'/><path d='M0 650 C 300 600 520 760 820 700 S 1260 600 1440 640 L1440 900 L0 900Z' fill='url(%23b)'/><path d='M0 760 C 380 700 640 840 980 790 S 1320 720 1440 760' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='2'/><path d='M0 600 C 320 520 520 700 760 650 S 1200 520 1440 570' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.5'/></svg>") center bottom/100% 62% no-repeat!important}
+html body .topbar{background:rgba(255,255,255,.55)!important;border-bottom:0!important;box-shadow:0 1px 0 rgba(31,41,80,.06);min-height:60px}
+html body .pageTitle{font-size:22px!important;font-weight:800!important;letter-spacing:-.02em}
+html body .wrap{gap:20px}
+html body .panel h3,html body .cvHead h3{font-weight:800;letter-spacing:-.02em}
+/* 헤더 가운데 라이트/다크 알약 */
+.gThemeSeg{display:inline-flex;flex:none;gap:2px;padding:3px;border-radius:999px;background:rgba(240,242,250,.9);border:1px solid rgba(31,41,80,.06)}
+.gThemeSeg button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#5d6478;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.gThemeSeg button svg{width:15px;height:15px}
+.gThemeSeg button[aria-pressed="true"]{background:#fff;color:#1c2233;box-shadow:0 2px 8px rgba(40,52,110,.12)}
+html body #themeBtn{display:none!important}
+html body .topbar{position:relative}
+@media (min-width:901px){html body .topbar:has(.pageTools:empty):has(#taskActions[hidden]) .gThemeSeg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}}
+/* 도구가 있는 화면: 알약을 아이콘만으로 줄여 오른쪽 묶음 안에 둠 */
+html body .topbar:not(:has(.pageTools:empty)) .gThemeSeg span,html body .topbar:has(#taskActions:not([hidden])) .gThemeSeg span{display:none}
+html body .topbar:not(:has(.pageTools:empty)) .gThemeSeg button,html body .topbar:has(#taskActions:not([hidden])) .gThemeSeg button{padding:0 9px}
+/* 메뉴 위 로고 */
+.gBrand{display:flex;align-items:center;gap:10px;padding:6px 8px 12px;font-weight:800;font-size:16px;letter-spacing:-.02em;color:#1c2233}
+.gOrb{width:30px;height:30px;border-radius:10px;flex:none;background:radial-gradient(circle at 30% 30%,#fff 0 8%,transparent 30%),linear-gradient(135deg,#7fb2ff,#a78bfa 45%,#f9a8d4 75%,#fdba74);box-shadow:0 4px 12px rgba(124,108,240,.35),inset 0 0 0 1px rgba(255,255,255,.6)}
+/* 메뉴 접힘(60px): 로고는 숨기고 원래처럼 접기 버튼만, 가로 넘침 없음 */
+html body .shell.fold .side{overflow-x:hidden}
+/* 좁은 화면 서랍 메뉴: 뒤 본문이 비치지 않게 거의 불투명하게 */
+@media (max-width:900px){html body .side{background:rgba(255,255,255,.95)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+  :root[data-theme="dark"] .side{background:rgba(26,30,46,.96)!important}
+}
+:root[data-theme="dark"] .gThemeSeg{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)}
+:root[data-theme="dark"] .gThemeSeg button{color:#a9afc4}
+:root[data-theme="dark"] .gThemeSeg button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff}
+:root[data-theme="dark"] .gBrand{color:#e8eaf4}
+:root[data-theme="dark"] .topbar{box-shadow:0 1px 0 rgba(255,255,255,.05)}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .tablebox,:root[data-theme="dark"] .statWrap,:root[data-theme="dark"] .dayPanel{background:rgba(30,34,52,.8)!important}
+@media (max-width:600px){.gThemeSeg button span{display:none}.gThemeSeg button{padding:0 10px}}
+
+
+/* ---- 3차: 상단 헤더는 화면 전체 폭, 왼쪽 메뉴는 헤더 아래로 (PC) ---- */
+@media (min-width:901px){
+  html body .topbar{position:fixed!important;top:0;left:0;right:0;z-index:30;height:auto;min-height:60px;padding-left:24px!important;padding-right:24px} /* 화면 제목이 헤더 맨 왼쪽(메뉴 패널과 같은 선)에서 시작 */
+  html body .topbar .gBrand{position:absolute;left:20px;top:15px;padding:0}
+  html body .shell.fold .topbar .gBrand span{display:none}
+  html body .main{padding-top:var(--tbh,60px)}
+  html body .side{margin:calc(var(--tbh,60px) + 12px) 0 12px 12px!important;top:calc(var(--tbh,60px) + 12px)!important;height:calc(100vh - var(--tbh,60px) - 24px)!important}
+}
+@media (max-width:900px){html body .topbar .gBrand{display:none}}
+@media (max-width:900px){html body .side{margin:0;height:100%;border-radius:0 24px 24px 0;top:0}}
+</style>
+<script id="glassThemeJs">
+(()=>{ // 유리 디자인: 헤더 라이트/다크 알약, 헤더 높이 측정
+  const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
+  const seg=document.createElement('div');seg.className='gThemeSeg';seg.setAttribute('role','group');seg.setAttribute('aria-label','화면 밝기');
+  seg.innerHTML=`<button type="button" data-t="light">${sun}<span>라이트</span></button><button type="button" data-t="dark">${moon}<span>다크</span></button>`;
+  const tr=document.querySelector('.topbar .topRight');tr?.prepend(seg); // 오른쪽 묶음 안: 헤더 줄 수를 늘리지 않음
+  const dark=()=>document.documentElement.dataset.theme==='dark';
+  const sync=()=>seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.t==='dark')===dark())));
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||(b.dataset.t==='dark')===dark())return;document.getElementById('themeBtn')?.click();setTimeout(sync,0);});
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});sync();
+  // 헤더 실제 높이(한 줄 60px, 도구가 많은 화면은 두 줄) → 본문·왼쪽 메뉴가 그만큼 아래에서 시작
+  const hb=document.querySelector('.topbar');if(hb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--tbh',Math.round(hb.getBoundingClientRect().height)+'px')).observe(hb);
+  
+})();
+</script>
 </body>
 </html>

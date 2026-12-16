@@ -6537,12 +6537,39 @@ html body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:no
   radial-gradient(50% 45% at 95% 85%,rgba(248,212,200,.5),transparent 70%),
   radial-gradient(40% 35% at 80% 10%,rgba(205,200,250,.35),transparent 70%),
   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23a9c1f5' stop-opacity='.55'/><stop offset='.55' stop-color='%23c9c3f3' stop-opacity='.35'/><stop offset='1' stop-color='%23f7d9cf' stop-opacity='.45'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23c7d6fb' stop-opacity='.5'/><stop offset='1' stop-color='%23b4c4f2' stop-opacity='.35'/></linearGradient></defs><path d='M0 560 C 260 470 420 650 700 610 S 1180 470 1440 520 L1440 900 L0 900Z' fill='url(%23a)'/><path d='M0 650 C 300 600 520 760 820 700 S 1260 600 1440 640 L1440 900 L0 900Z' fill='url(%23b)'/><path d='M0 760 C 380 700 640 840 980 790 S 1320 720 1440 760' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='2'/><path d='M0 600 C 320 520 520 700 760 650 S 1200 520 1440 570' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.5'/></svg>") center bottom/100% 70% no-repeat}
+/* 로그인 화면: 뒤 화면이 비치지 않게 같은 배경을 불투명하게, 카드는 유리 */
+#authGate{background:radial-gradient(60% 50% at 8% 75%,rgba(150,180,245,.45),transparent 70%),
+  radial-gradient(50% 45% at 95% 85%,rgba(248,212,200,.5),transparent 70%),
+  radial-gradient(40% 35% at 80% 10%,rgba(205,200,250,.35),transparent 70%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23a9c1f5' stop-opacity='.55'/><stop offset='.55' stop-color='%23c9c3f3' stop-opacity='.35'/><stop offset='1' stop-color='%23f7d9cf' stop-opacity='.45'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23c7d6fb' stop-opacity='.5'/><stop offset='1' stop-color='%23b4c4f2' stop-opacity='.35'/></linearGradient></defs><path d='M0 560 C 260 470 420 650 700 610 S 1180 470 1440 520 L1440 900 L0 900Z' fill='url(%23a)'/><path d='M0 650 C 300 600 520 760 820 700 S 1260 600 1440 640 L1440 900 L0 900Z' fill='url(%23b)'/><path d='M0 760 C 380 700 640 840 980 790 S 1320 720 1440 760' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='2'/><path d='M0 600 C 320 520 520 700 760 650 S 1200 520 1440 570' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.5'/></svg>") center bottom/100% 70% no-repeat,linear-gradient(180deg,var(--g-bg1),var(--g-bg2))!important}
+#authGate .gateCard{background:rgba(255,255,255,.78)!important;border:1px solid var(--g-line)!important;border-radius:24px!important;box-shadow:0 18px 48px rgba(40,52,110,.14)!important;-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}
+:root[data-theme="dark"] #authGate{background:linear-gradient(180deg,#141726,#10131f)!important}
+/* 매뉴얼 문서 창: 뒤 화면이 비치지 않게 같은 배경을 불투명하게, 고정 헤더보다 위 */
+.mnDoc{background:radial-gradient(60% 50% at 8% 75%,rgba(150,180,245,.45),transparent 70%),
+  radial-gradient(50% 45% at 95% 85%,rgba(248,212,200,.5),transparent 70%),
+  radial-gradient(40% 35% at 80% 10%,rgba(205,200,250,.35),transparent 70%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23a9c1f5' stop-opacity='.55'/><stop offset='.55' stop-color='%23c9c3f3' stop-opacity='.35'/><stop offset='1' stop-color='%23f7d9cf' stop-opacity='.45'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23c7d6fb' stop-opacity='.5'/><stop offset='1' stop-color='%23b4c4f2' stop-opacity='.35'/></linearGradient></defs><path d='M0 560 C 260 470 420 650 700 610 S 1180 470 1440 520 L1440 900 L0 900Z' fill='url(%23a)'/><path d='M0 650 C 300 600 520 760 820 700 S 1260 600 1440 640 L1440 900 L0 900Z' fill='url(%23b)'/><path d='M0 760 C 380 700 640 840 980 790 S 1320 720 1440 760' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='2'/><path d='M0 600 C 320 520 520 700 760 650 S 1200 520 1440 570' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.5'/></svg>") center bottom/100% 70% no-repeat,linear-gradient(180deg,var(--g-bg1),var(--g-bg2))!important;z-index:35!important}
+.mnDoc .mdToc{background:rgba(255,255,255,.6)!important;border-right:1px solid var(--g-line)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+:root[data-theme="dark"] .mnDoc{background:linear-gradient(180deg,#141726,#10131f)!important}
+:root[data-theme="dark"] .mnDoc .mdToc{background:rgba(26,30,46,.7)!important;border-right-color:rgba(255,255,255,.08)!important}
+
+:root[data-theme="dark"] #authGate .gateCard{background:rgba(30,34,52,.85)!important}
 /* 유리 카드 */
 html body .panel,html body .tablebox,html body .statWrap,html body .dayPanel,html body .card{background:var(--g-card)!important;border:1px solid var(--g-line)!important;border-radius:22px!important;box-shadow:var(--g-shadow);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
 /* 왼쪽 메뉴: 떠 있는 유리 패널 */
 html body .shell,html body .main,html body .wrap{background:transparent!important} /* 배경이 메뉴·본문 아래로 하나로 이어지게 */
 html body .side{background:rgba(255,255,255,.6)!important;border:1px solid var(--g-line)!important;border-radius:26px;margin:12px 0 12px 12px;height:calc(100vh - 24px);top:12px;box-shadow:var(--g-shadow);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
 html body .navItem{border-radius:14px!important;color:var(--g-ink)}
+/* 왼쪽 메뉴 스크롤: 얇은 둥근 막대, 평소엔 숨기고 메뉴에 마우스를 올리면 보임, 패널 둥근 모서리 안쪽에서만 */
+html body .side{overflow-y:auto;scrollbar-width:thin;scrollbar-color:transparent transparent}
+html body .side:hover,html body .side:focus-within{scrollbar-color:rgba(31,41,80,.22) transparent}
+html body .side::-webkit-scrollbar{width:10px}
+html body .side::-webkit-scrollbar-track{background:transparent;margin:18px 0}
+html body .side::-webkit-scrollbar-thumb{background-color:transparent;border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+html body .side:hover::-webkit-scrollbar-thumb{background-color:rgba(31,41,80,.22)}
+:root[data-theme="dark"] .side:hover,:root[data-theme="dark"] .side:focus-within{scrollbar-color:rgba(255,255,255,.22) transparent}
+:root[data-theme="dark"] .side:hover::-webkit-scrollbar-thumb{background-color:rgba(255,255,255,.22)}
+
 html body .navItem:hover{background:rgba(255,255,255,.7)}
 html body .navItem[aria-selected="true"]{background:#fff!important;color:var(--g-ink)!important;box-shadow:0 2px 10px rgba(40,52,110,.1)}
 html body .navItem[aria-selected="true"] .ico{color:var(--accent-dark)!important}
@@ -6580,6 +6607,12 @@ html body .cvPill,html body .cvStat{border-radius:999px}
 :root[data-theme="dark"] .btn.primary{background:#e8eaf4!important;border-color:#e8eaf4!important;color:#141726!important}
 :root[data-theme="dark"] .topbar{background:rgba(20,23,38,.5)!important}
 :root[data-theme="dark"] .modal{background:rgba(30,34,52,.85)!important}
+/* 다크: 밝게 남던 표 머리글·탭 틀·펼침 메뉴·선택 칩 */
+:root[data-theme="dark"] table th{background:rgba(255,255,255,.04)!important;color:var(--g-ink)}
+:root[data-theme="dark"] .seg,:root[data-theme="dark"] .stTabs,:root[data-theme="dark"] .vtabs{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.08)!important}
+:root[data-theme="dark"] .stTabs button[aria-pressed="true"]{background:rgba(255,255,255,.14)!important;color:#fff!important}
+:root[data-theme="dark"] .menuList,:root[data-theme="dark"] .bellPop,:root[data-theme="dark"] #mePop{background:rgba(30,34,52,.94)!important;border-color:rgba(255,255,255,.08)!important}
+:root[data-theme="dark"] .bdChip[aria-pressed="true"]{color:#141726!important}
 html body .day.we,html body .day.out{background:rgba(255,255,255,.35)!important}
 html body .day.sel{background:rgba(91,108,240,.10)!important}
 :root[data-theme="dark"] .day.we,:root[data-theme="dark"] .day.out{background:rgba(255,255,255,.03)!important}

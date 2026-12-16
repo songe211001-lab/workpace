@@ -1416,6 +1416,7 @@ button.sfProf:hover{background:var(--sunk)}
 .board{grid-template-columns:repeat(7,minmax(130px,1fr));gap:8px}
 @media (max-width:900px){.board{grid-template-columns:repeat(7,minmax(200px,1fr))}}
 .bdColH{display:inline-flex;align-items:center;gap:6px}
+.tkMoreRow{display:flex;justify-content:center;margin-top:4px}.tkMore{min-width:160px;justify-content:center;gap:8px}.bdCol .tkMore{width:100%;margin-top:4px}
 .bdDot{width:8px;height:8px;border-radius:50%}
 .bd-wait{background:var(--grey-400)}.bd-plan{background:var(--warn-strong)}.bd-design{background:var(--design)}.bd-pub{background:var(--pub)}.bd-dev{background:var(--dev)}.bd-hold{background:var(--na)}.bd-done{background:var(--ok-strong)}
 .bdT{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
@@ -1920,16 +1921,19 @@ function renderFilters(){
 
 // 보드: 게시물을 진행 현황(postStatus) 열로. 위에 빠른 등록 · 담당 필터 칩, 카드에 다음 단계 버튼
 const BD_NEXT={wait:['plan','기획 시작'],plan:['design','디자인으로'],design:['pub','퍼블리싱으로'],pub:['dev','개발로'],dev:['done','완료 처리'],hold:['plan','다시 시작']};
+// 업무 관리: 처음엔 10건만, '더보기'로 10건씩 더(목록 전체·보드 열마다). 프로젝트·필터·정렬·검색을 바꾸면 다시 10건부터
+const TK_STEP=10;let tkShowN=TK_STEP,tkColN={},tkSig='';
+function tkMoreReset(){const sig=JSON.stringify([state.project,state.part,state.status,state.assignee,state.q,state.late,state.period,state.pAnchor,state.lsort,state.view]);if(sig!==tkSig){tkSig=sig;tkShowN=TK_STEP;tkColN={};}}
 function renderBoard(){
-  const main=$('#main'),posts=postList();
-  const cols=STATUSES.map(s=>{const items=posts.filter(p=>postStatus(p,kidsOf(p))===s.k);
-    return `<div class="col bdCol" data-status="${s.k}"><h3><span class="bdColH"><span class="bdDot bd-${s.k}" aria-hidden="true"></span>${s.label}</span><span class="num">${items.length}</span></h3>
+  const main=$('#main'),posts=postList();tkMoreReset();
+  const cols=STATUSES.map(s=>{const all=posts.filter(p=>postStatus(p,kidsOf(p))===s.k),n=tkColN[s.k]||TK_STEP,items=all.slice(0,n);
+    return `<div class="col bdCol" data-status="${s.k}"><h3><span class="bdColH"><span class="bdDot bd-${s.k}" aria-hidden="true"></span>${s.label}</span><span class="num">${all.length}</span></h3>
       ${items.map(p=>{const k=kidsOf(p),pj=projOf(p.projectId),late=postLate(p),due=postDue(p,k),nx=BD_NEXT[s.k];
         return `<div class="card bdCard${late?' is-late':''}" draggable="${canWrite}" data-id="${esc(p.id)}" tabindex="0">
           ${pj?`<div class="proj"><span class="dot" style="background:${esc(pj.color)}"></span>${esc(pj.name)}</div>`:''}
           <div class="t bdT">${p.jiraKey?`<span class="jira">${esc(p.jiraKey)}</span>`:''}${esc(p.title)}</div>
           <div class="meta"><span class="bdWho">${whoMany(p,18,'담당 미지정')}</span>${due?`<span class="num${late?' late':''}">${fmtDate(due)} ${dday(due)}</span>`:''}</div>
-          ${canWrite&&nx?`<div class="bdAct"><button type="button" class="btn sm${nx[0]==='done'?' primary':''}" data-next="${esc(p.id)}" data-to="${nx[0]}">${nx[1]}</button></div>`:''}</div>`;}).join('')||'<div class="bdEmpty">여기에 끌어 놓기</div>'}</div>`;}).join('');
+          ${canWrite&&nx?`<div class="bdAct"><button type="button" class="btn sm${nx[0]==='done'?' primary':''}" data-next="${esc(p.id)}" data-to="${nx[0]}">${nx[1]}</button></div>`:''}</div>`;}).join('')||'<div class="bdEmpty">여기에 끌어 놓기</div>'}${all.length>n?`<button type="button" class="btn sm tkMore" data-bdmore="${s.k}">더보기 <span class="legend">${n}/${all.length}</span></button>`:''}</div>`;}).join('');
   const chips=[['all','전체'],['me','내 담당']].map(([k,l])=>`<button type="button" class="bdChip" data-asg="${k}" aria-pressed="${state.assignee===k}">${l}</button>`).join('');
   main.innerHTML=`<div id="bdTop">
     <div class="bdChips" role="group" aria-label="담당 필터">${chips}</div></div>
@@ -2161,13 +2165,18 @@ function renderList(){
   const posts=postList();
   if(!posts.length){$('#main').innerHTML=`<div class="empty"><h2>조건에 맞는 업무가 없습니다</h2><p>${state.period!=='all'?`${esc(periodLabel(periodRange()))}에 해당하는 업무가 없습니다. 기간을 바꿔 보세요.`:'필터를 바꾸거나 검색어를 지워 보세요.'}</p></div>`;return;}
   const fold=new Set(state.yfold||[]),arw=c=>c?'<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>':'<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
-  let body='';
-  if(state.lsort==='due')body=posts.map(postRow).join('');
+  tkMoreReset();let body='',left=tkShowN,hidden=0;
+  if(state.lsort==='due'){body=posts.slice(0,left).map(postRow).join('');hidden=Math.max(0,posts.length-left);}
   else{const years=new Map();for(const p of posts){const y=(p.requestDate||p.createdAt||'').slice(0,4)||'날짜 없음';if(!years.has(y))years.set(y,[]);years.get(y).push(p);}
-    for(const [y,ps] of years){const c=fold.has(y);body+=`<tr class="tkYear"><td colspan="7"><button type="button" class="yHead" data-year="${esc(y)}" aria-expanded="${!c}">${esc(y)}${/^\d+$/.test(y)?'년':''}<span class="legend">${ps.length}건</span><span aria-hidden="true">${arw(c)}</span></button></td></tr>${c?'':ps.map(postRow).join('')}`;}}
+    for(const [y,ps] of years){const c=fold.has(y);if(!c&&left<=0){hidden+=ps.length;continue;}const vis=c?[]:ps.slice(0,left);left-=vis.length;if(!c)hidden+=ps.length-vis.length;
+      body+=`<tr class="tkYear"><td colspan="7"><button type="button" class="yHead" data-year="${esc(y)}" aria-expanded="${!c}">${esc(y)}${/^\d+$/.test(y)?'년':''}<span class="legend">${ps.length}건</span><span aria-hidden="true">${arw(c)}</span></button></td></tr>${vis.map(postRow).join('')}`;}}
   $('#main').innerHTML=`<div class="statWrap"><table class="stable tkTable"><thead><tr><th>프로젝트</th><th>제목</th><th>RMS</th><th>기간</th><th>파트 · 담당자</th><th>요청자</th><th>진행 현황</th></tr></thead><tbody>${body}</tbody></table></div>
+    ${hidden?`<div class="tkMoreRow"><button type="button" class="btn tkMore" id="tkMore">더보기 <span class="legend">${posts.length-hidden}/${posts.length}</span></button></div>`:''}
     <p class="legend evLegend">${posts.length}건 · 행을 누르면 게시물(댓글·업무 요청)을 열어요</p>`;
 }
+// 더보기: 목록은 10건씩, 보드는 그 열만 10장씩 더
+document.addEventListener('click',e=>{const b=e.target.closest?.('#tkMore,[data-bdmore]');if(!b||state.mode!=='tasks')return;
+  if(b.id==='tkMore')tkShowN+=TK_STEP;else tkColN[b.dataset.bdmore]=(tkColN[b.dataset.bdmore]||TK_STEP)+TK_STEP;render();});
 
 // 게시물 상세: 머리 + 댓글·요청 타임라인 + 작성칸
 // 게시물·요청 상세 = 수정 화면(게시판형). 칸을 고치고 다른 곳을 누르면 그 칸만 저장
